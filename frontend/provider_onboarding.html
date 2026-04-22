@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Onboarding | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="provider-onboarding">
+  <header class="topbar provider-topbar">
+    <div class="provider-head-left">
+      <div class="provider-brand">
+        <span class="provider-logo live-logo">SH</span>
+        <span class="provider-brand-text">Provider Onboarding</span>
+      </div>
+    </div>
+    <div class="provider-head-right">
+      <div class="customer-controls">
+        <a href="service_provider_process.html" data-provider-onboarding-link class="provider-cta-btn">Back to Access</a>
+        <label class="theme-switch" for="providerThemeSwitch" aria-label="Toggle dark mode">
+          <input type="checkbox" id="providerThemeSwitch" />
+          <span class="theme-icon sun">&#9728;</span>
+          <span class="theme-icon moon">&#9790;</span>
+          <span class="theme-slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container provider-page">
+    <section class="panel provider-onboarding-banner">
+      <div class="provider-onboarding-copy">
+        <p class="provider-kicker">Trusted Provider Onboarding</p>
+        <h1>Apni provider profile 3 simple steps me complete kijiye</h1>
+        <p class="section-meta">Basic details, service info aur documents submit kijiye. Approval se pehle aap customer search me visible nahi honge.</p>
+        <div class="provider-onboarding-tip">
+          <strong>Quick Tip</strong>
+          <span>Personal info, service details aur documents sahi bhar dijiye. Isse approval fast hota hai.</span>
+        </div>
+      </div>
+      <div class="provider-onboarding-steplist" aria-label="Simple onboarding steps">
+        <article>
+          <span>1</span>
+          <div>
+            <strong>Profile Fill</strong>
+            <p>Basic business aur contact details dijiye.</p>
+          </div>
+        </article>
+        <article>
+          <span>2</span>
+          <div>
+            <strong>Documents Upload</strong>
+            <p>ID, certificate ya profile logo upload kariye.</p>
+          </div>
+        </article>
+        <article>
+          <span>3</span>
+          <div>
+            <strong>Admin Review</strong>
+            <p>Approval ke baad hi customer aapko find kar paayega.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="provider-main-grid">
+      <section class="panel provider-form-panel">
+        <div class="provider-section-head">
+          <div>
+            <p class="provider-mini-tag">Provider Form</p>
+            <h2>Add Service Provider Details</h2>
+            <p class="section-meta">Form ko short sections me divide kiya gaya hai. Step by step details bharte jaiye.</p>
+          </div>
+          <div class="provider-form-badge">Verification Required</div>
+        </div>
+
+        <div class="provider-stepper">
+          <div class="provider-stepper-bar">
+            <span id="providerStepProgress"></span>
+          </div>
+          <div class="provider-stepper-steps" role="tablist" aria-label="Provider form steps">
+            <button type="button" class="provider-step-btn active" data-step-index="0">Personal</button>
+            <button type="button" class="provider-step-btn" data-step-index="1">Bank</button>
+            <button type="button" class="provider-step-btn" data-step-index="2">Service</button>
+            <button type="button" class="provider-step-btn" data-step-index="3">Other</button>
+            <button type="button" class="provider-step-btn" data-step-index="4">Documents</button>
+          </div>
+        </div>
+
+        <form id="providerForm" class="form provider-form">
+          <div class="provider-form-section provider-step active" data-step-index="0" data-step-name="personal">
+            <div class="provider-form-section-head">
+              <h3>Personal Details</h3>
+              <p class="section-meta">Basic contact details jo customer ko dikhengi.</p>
+            </div>
+            <div class="provider-form-grid">
+              <label>Business / Name
+                <input type="text" name="name" placeholder="Enter business or personal name" required />
+              </label>
+              <label>Email
+                <input type="email" name="email" placeholder="Enter active email" required />
+              </label>
+              <label>Phone
+                <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Enter 10 digit phone number" required />
+              </label>
+              <label>Alternate Phone
+                <input type="tel" name="alternatePhone" inputmode="numeric" maxlength="10" placeholder="Optional alternate number" />
+              </label>
+              <label>City
+                <input type="text" name="city" placeholder="City name" />
+              </label>
+              <label>PIN Code
+                <input type="text" name="pinCode" inputmode="numeric" maxlength="6" placeholder="e.g. 834001" />
+              </label>
+              <label>Address
+                <input type="text" name="addressLine" placeholder="Street / landmark" />
+              </label>
+              <label>Languages
+                <input type="text" name="languages" placeholder="Hindi, English, etc." />
+              </label>
+            </div>
+          </div>
+
+          <div class="provider-form-section provider-step" data-step-index="1" data-step-name="bank">
+            <div class="provider-form-section-head">
+              <h3>Bank Details</h3>
+              <p class="section-meta">Bank details popup me add hoga. Click below to open.</p>
+            </div>
+            <div class="provider-bank-placeholder">
+              <p>Secure payout setup ke liye bank details add karein.</p>
+              <button type="button" id="providerBankOpen" class="secondary-btn">Open Bank Details</button>
+            </div>
+          </div>
+
+          <div class="provider-form-section provider-step" data-step-index="2" data-step-name="service">
+            <div class="provider-form-section-head">
+              <h3>Service Details</h3>
+              <p class="section-meta">Service category aur area select karein.</p>
+            </div>
+            <div class="provider-form-grid">
+              <label>Primary Category
+                <select name="category" id="providerCategory" required></select>
+              </label>
+              <label>Service Area
+                <input type="text" name="area" placeholder="City / locality / PIN area" required />
+              </label>
+              <label>Experience (years)
+                <input type="number" min="0" name="experience" placeholder="e.g. 5" required />
+              </label>
+              <label>Service Mode
+                <select name="serviceMode">
+                  <option value="Home Visit">Home Visit</option>
+                  <option value="Shop / Outlet">Shop / Outlet</option>
+                  <option value="Both">Both</option>
+                </select>
+              </label>
+              <label>Starting Price
+                <input type="text" name="basePrice" placeholder="e.g. 499" />
+              </label>
+              <label>Availability
+                <select name="availability">
+                  <option value="Available Today">Available Today</option>
+                  <option value="Available Tomorrow">Available Tomorrow</option>
+                  <option value="By Appointment">By Appointment</option>
+                </select>
+              </label>
+              <label>Portfolio / Website
+                <input type="url" name="portfolio" placeholder="https://your-portfolio-link.com" />
+              </label>
+              <label>Team Size
+                <input type="number" min="1" name="teamSize" placeholder="e.g. 3" />
+              </label>
+            </div>
+
+            <label>Service Description
+              <textarea name="description" rows="5" placeholder="Write a short professional summary about your service quality, specializations, and customer experience." required></textarea>
+            </label>
+          </div>
+
+          <div class="provider-form-section provider-step" data-step-index="3" data-step-name="other">
+            <div class="provider-form-section-head">
+              <h3>Other Details</h3>
+              <p class="section-meta">Optional compliance aur emergency contact info.</p>
+            </div>
+            <div class="provider-form-grid">
+              <label>GST / Udyam No.
+                <input type="text" name="gstNumber" placeholder="Optional GST / Udyam number" />
+              </label>
+              <label>Emergency Contact
+                <input type="tel" name="emergencyContact" inputmode="numeric" maxlength="10" placeholder="Emergency contact number" />
+              </label>
+            </div>
+          </div>
+
+          <div class="provider-upload-grid provider-step" data-step-index="4" data-step-name="documents">
+            <label class="provider-file-field">Upload ID / License / Certificate
+              <input type="file" id="providerDocuments" name="documents" accept=".pdf,.jpg,.jpeg,.png" multiple />
+              <span id="providerDocumentsInfo" class="provider-file-note">PDF, JPG, PNG supported. Multiple files allowed.</span>
+            </label>
+            <label class="provider-file-field">Upload Profile Photo / Logo
+              <input type="file" id="providerProfileImage" name="profileImage" accept=".jpg,.jpeg,.png,.webp" />
+              <span id="providerProfileImageInfo" class="provider-file-note">Optional image for better listing appearance.</span>
+            </label>
+          </div>
+
+          <div class="provider-upload-preview provider-step" data-step-index="4" data-step-name="documents-preview">
+            <div class="provider-upload-head">
+              <h3>Uploaded Files</h3>
+              <p class="section-meta">Upload ke baad yahan View option milega.</p>
+            </div>
+            <div id="providerDocumentList" class="provider-doc-list"></div>
+            <div id="providerProfilePreview" class="provider-profile-preview"></div>
+          </div>
+
+          <label class="provider-consent provider-step" data-step-index="4" data-step-name="consent">
+            <input type="checkbox" name="termsAccepted" required />
+            <span>I confirm that the submitted details and uploaded files are valid for admin verification.</span>
+          </label>
+
+          <div class="provider-form-actions">
+            <button type="button" id="providerPrevBtn" class="secondary-btn">Back</button>
+            <button type="button" id="providerNextBtn">Next</button>
+            <button type="submit" id="providerSubmitBtn">Submit For Verification</button>
+            <button type="reset" class="secondary-btn" id="providerFormResetBtn">Reset Form</button>
+          </div>
+        </form>
+        <p id="providerMessage" class="message"></p>
+      </section>
+
+      <aside class="provider-side-stack">
+        <section class="panel provider-side-panel">
+          <div class="provider-section-head compact">
+            <div>
+              <p class="provider-mini-tag">Status</p>
+              <h2>Verification Status</h2>
+              <p id="providerApprovalSummary" class="section-meta">Current status yahan show hoga.</p>
+            </div>
+          </div>
+          <div class="provider-onboarding-side-note">
+            <strong>Customer Visibility Rule</strong>
+            <p>Admin approval se pehle aapka provider profile customer search me visible nahi hoga.</p>
+          </div>
+          <p id="providerActionGate" class="provider-process-gate">Current status: Waiting for submission</p>
+          <div class="provider-live-track">
+            <div class="provider-live-head">
+              <span class="provider-live-dot" aria-hidden="true"></span>
+              <p>Live Process Tracker</p>
+              <span id="providerLiveProgressText" class="provider-live-meta">0% complete</span>
+            </div>
+            <div class="provider-live-bar">
+              <span id="providerLiveProgress"></span>
+            </div>
+          </div>
+          <div id="providerLatestTimeline" class="provider-process-timeline"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div id="providerBankModal" class="provider-modal" aria-hidden="true">
+    <div class="provider-modal-card" role="dialog" aria-modal="true" aria-labelledby="providerBankTitle">
+      <button type="button" id="providerBankClose" class="provider-modal-close" aria-label="Close">×</button>
+      <h3 id="providerBankTitle">Bank Details</h3>
+      <p class="section-meta">Secure payouts ke liye bank details add karein.</p>
+      <div class="provider-form-grid">
+        <label>Account Holder Name
+          <input type="text" name="accountHolder" placeholder="Account holder name" form="providerForm" />
+        </label>
+        <label>Bank Name
+          <input type="text" name="bankName" placeholder="Bank name" form="providerForm" />
+        </label>
+        <label>Account Number
+          <input type="text" name="accountNumber" placeholder="Account number" form="providerForm" />
+        </label>
+        <label>IFSC Code
+          <input type="text" name="ifscCode" placeholder="IFSC code" form="providerForm" />
+        </label>
+        <label>UPI ID
+          <input type="text" name="upiId" placeholder="name@upi" form="providerForm" />
+        </label>
+      </div>
+      <div class="provider-modal-actions">
+        <button type="button" id="providerBankSave">Save & Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="providerRejectModal" class="provider-modal" aria-hidden="true">
+    <div class="provider-modal-card provider-reject-modal-card" role="dialog" aria-modal="true" aria-labelledby="providerRejectTitle">
+      <button type="button" id="providerRejectClose" class="provider-modal-close" aria-label="Close">×</button>
+      <span class="provider-reject-pill">Rejected</span>
+      <h3 id="providerRejectTitle">Provider profile rejected</h3>
+      <p id="providerRejectStatus" class="section-meta">Rejected by Admin</p>
+      <div class="provider-reject-reason-box">
+        <strong>Admin Reason</strong>
+        <p id="providerRejectReason">Admin ne reason share kiya hai.</p>
+      </div>
+      <div class="provider-modal-actions">
+        <button type="button" id="providerRejectOkay">Theek hai</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/provider.js"></script>
+</body>
+</html>

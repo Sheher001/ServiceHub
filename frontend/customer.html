@@ -1,0 +1,443 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="customer">
+  <header class="topbar customer-topbar">
+    <div class="customer-head-left">
+      <div class="customer-brand">
+        <span class="customer-logo">SH</span>
+        <span class="customer-brand-text">Service Hub</span>
+      </div>
+      <div class="header-pin-search">
+        <input type="text" id="headerPinSearchInput" inputmode="numeric" maxlength="6" placeholder="Enter PIN (e.g. 401101)" />
+        <button type="button" id="headerPinSearchBtn" class="secondary-btn">Search</button>
+      </div>
+      <p id="headerPinSearchStatus" class="header-pin-status"></p>
+    </div>
+    <div class="customer-head-right">
+      <div class="customer-controls">
+        <a href="serviceprovider.html" class="provider-cta-btn">Service Provider</a>
+        <button type="button" id="openAuthModal" class="header-login-btn person-login-btn" aria-label="Open login form">
+          <span class="person-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M4.5 19.2C5.7 16.3 8.6 14.5 12 14.5C15.4 14.5 18.3 16.3 19.5 19.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span id="userBadge" class="user-badge" aria-hidden="true"></span>
+        </button>
+        <label class="theme-switch" for="themeSwitch" aria-label="Toggle dark mode">
+          <input type="checkbox" id="themeSwitch" />
+          <span class="theme-icon sun">☀</span>
+          <span class="theme-icon moon">☾</span>
+          <span class="theme-slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <section class="customer-intro container">
+    <div class="intro-main intro-cta intro-full">
+      <div class="intro-bar">
+        <div class="intro-copy">
+          <p class="intro-tag">Smart Local Service Platform</p>
+          <h2>Find trusted home services near you</h2>
+          <p>
+            Choose your category and connect with local providers for quick, reliable support.
+          </p>
+          <div class="intro-actions">
+            <a href="#categoryGrid">Find Services</a>
+          </div>
+        </div>
+        <div class="intro-slider" id="introSlider">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80" alt="Cleaning service team" class="intro-slide active" />
+          <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=80" alt="Plumbing home service" class="intro-slide" />
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80" alt="Electrician at work" class="intro-slide" />
+          <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=80" alt="AC technician service" class="intro-slide" />
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80" alt="Home appliance repair" class="intro-slide" />
+          <div class="intro-dots">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page container">
+    <section class="panel">
+      <div class="section-head">
+        <h2>Popular Categories</h2>
+        <p id="categoryCount" class="section-meta"></p>
+      </div>
+      <div class="category-tools">
+        <input type="search" id="categorySearch" placeholder="Search service category..." />
+        <button type="button" id="clearCategorySearch" class="secondary-btn">Clear</button>
+      </div>
+      <div id="categoryGrid" class="grid-5"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Quick Service Picks</h2>
+        <p class="section-meta">One click to pre-select service in booking form</p>
+      </div>
+      <div class="quick-service-grid">
+        <article class="quick-service-card">
+          <div class="quick-service-top">
+            <span class="quick-service-icon" aria-hidden="true">⚡</span>
+            <div>
+              <h3>Emergency Electrician</h3>
+              <p>Fast support for wiring, switches, and power issues.</p>
+            </div>
+          </div>
+          <button type="button" data-quick-category="Electrician">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <div class="quick-service-top">
+            <span class="quick-service-icon" aria-hidden="true">🧹</span>
+            <div>
+              <h3>Deep Home Cleaning</h3>
+              <p>Kitchen, bathroom, and full home cleanup specialists.</p>
+            </div>
+          </div>
+          <button type="button" data-quick-category="Cleaning Service (Deep Cleaning)">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <div class="quick-service-top">
+            <span class="quick-service-icon" aria-hidden="true">❄️</span>
+            <div>
+              <h3>AC Cooling Check</h3>
+              <p>Performance check, gas refill, and filter maintenance.</p>
+            </div>
+          </div>
+          <button type="button" data-quick-category="AC Repair Technician">Use This Service</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Nearby Store Finder</h2>
+        <p class="section-meta">Search and open nearby stores directly on map</p>
+      </div>
+      <div class="store-map-tools">
+        <input type="text" id="storeSearchInput" placeholder="Search nearby stores (e.g. grocery, medical, hardware)" />
+        <button type="button" id="findStoresBtn">Find on Map</button>
+        <button type="button" id="useLocationBtn" class="secondary-btn">Use My Location</button>
+      </div>
+      <div class="pin-search-tools">
+        <input type="text" id="pinCodeInput" inputmode="numeric" maxlength="6" placeholder="Enter your area PIN code (e.g. 834001)" />
+        <button type="button" id="findByPinBtn" class="secondary-btn">Find Services by PIN</button>
+      </div>
+      <p id="storeMapStatus" class="section-meta store-map-status">Tip: click "Use My Location" for better nearby results.</p>
+      <div id="pinServiceResults" class="pin-service-results"></div>
+      <div class="store-map-frame-wrap">
+        <iframe
+          id="storeMapFrame"
+          title="Nearby store map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=stores+near+me&output=embed"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="customer-footer">
+    <div class="customer-footer-wrap container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="customer-brand">
+            <span class="customer-logo">SH</span>
+            <span class="customer-brand-text">Service Hub</span>
+          </div>
+          <p>Book trusted local services faster with a simple and user-friendly platform.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="serviceprovider.html">Become a Provider</a>
+            <a href="#categoryGrid">Find Service</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <p>Available: 9:00 AM - 8:00 PM</p>
+          <p>Email: support@servicehub.local</p>
+          <form id="footerSubscribeForm" class="footer-subscribe">
+            <input type="email" name="email" placeholder="Enter email for updates" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="footerSubscribeMsg" class="footer-subscribe-msg"></p>
+          <div class="footer-socials">
+            <a href="#" aria-label="WhatsApp">WA</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span id="footerYear"></span> Service Hub. All rights reserved.</p>
+        <button type="button" id="backToTop" class="ghost-btn">Back to Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="authModal" class="auth-modal" aria-hidden="true">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" id="closeAuthModal" class="auth-close" aria-label="Close">×</button>
+      <h3 id="authTitle">Welcome to Service Hub</h3>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active" data-auth-panel="login">
+        <label>Email
+          <input type="email" name="email" placeholder="Enter your email" required />
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="Enter password" required />
+        </label>
+        <div class="auth-inline-row">
+          <button type="button" id="showResetForm" class="auth-link">Forgot password?</button>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" data-auth-panel="register">
+        <label>Full Name
+          <input type="text" name="name" placeholder="Enter full name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="Enter your email" required />
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="Create password" required />
+        </label>
+        <button type="submit">Register</button>
+      </form>
+
+      <form id="resetForm" class="auth-form" data-auth-panel="reset">
+        <label>Email
+          <input type="email" name="email" id="resetEmail" placeholder="Enter your email" required />
+        </label>
+        <div class="auth-reset-note">We'll send a 6-digit reset code to this email.</div>
+        <div class="auth-inline-row">
+          <button type="button" id="sendResetCodeBtn" class="auth-inline-secondary">Send Code</button>
+        </div>
+        <div id="resetCompletionFields" class="auth-reset-completion" hidden>
+          <label>Reset Code
+            <input type="text" name="resetCode" id="resetCode" placeholder="Enter reset code" inputmode="numeric" maxlength="6" disabled />
+          </label>
+          <label>New Password
+            <input type="password" name="newPassword" id="resetNewPassword" placeholder="Create new password" minlength="6" disabled />
+          </label>
+          <button type="submit">Update Password</button>
+        </div>
+        <button type="button" id="backToLoginBtn" class="auth-link auth-back-link">Back to login</button>
+      </form>
+
+      <p id="authMessage" class="auth-message"></p>
+    </div>
+  </div>
+
+  <div id="profileModal" class="profile-modal" aria-hidden="true">
+    <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button type="button" id="closeProfileModal" class="auth-close" aria-label="Close">×</button>
+      <header class="profile-header">
+        <div id="profileAvatar" class="profile-avatar">?</div>
+        <div class="profile-head-copy">
+          <h3 id="profileTitle">Your Profile</h3>
+          <p id="profileSubtitle" class="profile-subtitle">Logged in customer</p>
+        </div>
+      </header>
+      <div class="profile-grid">
+        <div class="profile-item">
+          <span class="profile-label">Name</span>
+          <span id="profileName" class="profile-value">--</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Email</span>
+          <span id="profileEmail" class="profile-value">--</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Phone</span>
+          <span id="profilePhone" class="profile-value">--</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Role</span>
+          <span id="profileRole" class="profile-value">Customer</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Member Since</span>
+          <span id="profileSince" class="profile-value">--</span>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button type="button" id="profileCloseBtn" class="secondary-btn">Close</button>
+        <button type="button" id="profileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="serviceDetailModal" class="service-detail-modal" aria-hidden="true">
+    <div class="service-detail-card" role="dialog" aria-modal="true" aria-labelledby="serviceDetailTitle">
+      <button type="button" id="closeServiceDetail" class="service-detail-close" aria-label="Close">×</button>
+      <header class="service-detail-header">
+        <p class="service-detail-tag">Service Details</p>
+        <h3 id="serviceDetailTitle">Service</h3>
+        <p id="serviceDetailSubtitle" class="section-meta">Service info and provider details.</p>
+      </header>
+
+      <div class="service-detail-grid">
+        <section class="service-detail-info">
+          <div class="service-detail-summary">
+            <div>
+              <p class="service-detail-label">Estimated Price</p>
+              <h4 id="serviceDetailPrice">₹0</h4>
+            </div>
+            <div>
+              <p class="service-detail-label">Availability</p>
+              <h4 id="serviceDetailEta">Today</h4>
+            </div>
+          </div>
+
+          <div class="service-detail-block">
+            <h4>Service Overview</h4>
+            <p id="serviceDetailDescription">Professional service with verified providers.</p>
+            <div class="service-detail-actions">
+              <button type="button" class="secondary-btn service-detail-action" id="serviceDetailShare">Share</button>
+              <button type="button" class="secondary-btn service-detail-action" id="serviceDetailCompare">Compare</button>
+            </div>
+          </div>
+
+          <div class="service-detail-provider">
+            <div>
+              <p class="service-detail-label">Service Man</p>
+              <h4 id="serviceDetailProviderName">Assigned on booking</h4>
+              <p id="serviceDetailProviderMeta" class="section-meta">Address and phone will show here.</p>
+            </div>
+            <div class="service-detail-provider-actions">
+              <button type="button" class="secondary-btn">Call</button>
+              <button type="button" class="secondary-btn">WhatsApp</button>
+            </div>
+            <div class="service-detail-provider-stats">
+              <div>
+                <p class="service-detail-label">Experience</p>
+                <h4 id="serviceDetailProviderExperience">--</h4>
+              </div>
+              <div>
+                <p class="service-detail-label">Rating</p>
+                <h4 id="serviceDetailProviderRating">4.7 ★</h4>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="service-detail-book">
+          <h4>Book Appointment</h4>
+          <form id="serviceDetailForm" class="service-detail-form">
+            <input type="hidden" name="category" id="serviceDetailCategory" />
+            <input type="hidden" name="providerId" id="serviceDetailProviderIdHidden" />
+            <input type="hidden" name="providerName" id="serviceDetailProviderHidden" />
+            <label>Your Name
+              <input type="text" name="name" placeholder="Enter full name" required />
+            </label>
+            <label>Phone
+              <input type="tel" name="phone" placeholder="Enter phone number" required />
+            </label>
+            <label>Address
+              <input type="text" name="address" placeholder="Enter address / landmark" required />
+            </label>
+            <label>Preferred Date
+              <input type="date" name="date" />
+            </label>
+            <label>Issue / Notes
+              <textarea name="details" rows="4" placeholder="Describe your issue" required></textarea>
+            </label>
+            <button type="submit">Book Now</button>
+            <p id="serviceDetailMessage" class="message"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <details class="support-fab" id="supportFab">
+    <summary aria-label="Open customer support">
+      <span class="support-pulse" aria-hidden="true"></span>
+      <span class="support-icon" aria-hidden="true">
+        <svg class="support-avatar" viewBox="0 0 120 120" role="img" aria-label="Support assistant">
+          <defs>
+            <linearGradient id="hair" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#3b2a1f" />
+              <stop offset="100%" stop-color="#5a3b2a" />
+            </linearGradient>
+            <linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#2e7bd3" />
+              <stop offset="100%" stop-color="#1f5ca8" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#f4f8ff" stroke="#cfe4ff" stroke-width="3"/>
+          <g class="avatar-body">
+            <path d="M25 110c5-18 18-30 35-30s30 12 35 30" fill="url(#shirt)"/>
+            <circle cx="60" cy="58" r="26" fill="#f2c7a3"/>
+            <path d="M34 54c4-14 20-24 35-22 12 2 22 10 25 20-5-3-10-5-16-6-10-2-20 1-28 6-6 3-11 4-16 2z" fill="url(#hair)"/>
+            <g class="avatar-eyes">
+              <circle cx="50" cy="60" r="3.6" fill="#1a3f6e"/>
+              <circle cx="70" cy="60" r="3.6" fill="#1a3f6e"/>
+              <circle cx="49" cy="59" r="1.2" fill="#cfe6ff"/>
+              <circle cx="69" cy="59" r="1.2" fill="#cfe6ff"/>
+            </g>
+            <path d="M53 70c4 3 10 3 14 0" fill="none" stroke="#1a3f6e" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="avatar-hand">
+              <path d="M86 86c6-8 6-16 0-22" fill="none" stroke="#f2c7a3" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="88" cy="64" r="6" fill="#f2c7a3"/>
+            </g>
+          </g>
+        </svg>
+      </span>
+      <span class="support-text">Support</span>
+    </summary>
+    <div class="support-panel" role="dialog" aria-label="Customer support">
+      <div class="support-panel-head">
+        <button type="button" class="support-back-btn" aria-label="Back to page" onclick="document.getElementById('supportFab').removeAttribute('open')">Back</button>
+        <h4>Customer Support</h4>
+      </div>
+      <p class="section-meta">Problem select karke quick solution dekhein.</p>
+      <div class="support-faq">
+        <details>
+          <summary>Login issue</summary>
+          <p>Password reset try karein, phir OTP check karein. Agar issue rahe to “Help Center” open karein.</p>
+        </details>
+        <details>
+          <summary>Booking stuck</summary>
+          <p>Category dobara select karein aur PIN check karein. 30 sec baad retry karein.</p>
+        </details>
+        <details>
+          <summary>Provider delay</summary>
+          <p>Nearby options dekhein aur pending requests filter se verify karein.</p>
+        </details>
+      </div>
+      <div class="support-actions">
+        <a class="support-action" href="customer_support.html">Help Center Open</a>
+        <a class="support-action" href="customer_support.html">Raise Ticket</a>
+      </div>
+      <p class="support-hint">Close karne ke liye icon dobara tap karein.</p>
+    </div>
+  </details>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/customer.js"></script>
+</body>
+</html>

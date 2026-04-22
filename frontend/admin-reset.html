@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Password Reset | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="admin">
+  <main class="page container">
+    <section class="panel admin-auth-panel" id="adminAuthPanel">
+      <div class="admin-auth-single">
+        <div class="admin-auth-card admin-auth-card-centered">
+          <div class="admin-panel-head">
+            <span class="admin-panel-kicker">Password Reset</span>
+            <h2>Reset Admin Password</h2>
+            <p class="admin-auth-subtitle">Reset code bhej kar naya password securely update karein.</p>
+          </div>
+
+          <form id="adminResetForm" class="form admin-login-form">
+            <label class="admin-field">Gmail / Email / Phone / Username
+              <input type="text" name="username" placeholder="admin@servicehub.com or 9876543210" required />
+            </label>
+            <label class="admin-field">Reset Code
+              <input
+                type="text"
+                name="resetCode"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="Enter reset code"
+                required
+              />
+            </label>
+            <label class="admin-field">New Password
+              <input type="password" name="newPassword" minlength="6" placeholder="Enter new password" required />
+            </label>
+            <div class="admin-otp-actions">
+              <button type="button" id="adminSendResetCodeBtn" class="secondary-btn">Send Reset Code</button>
+              <button type="submit" class="admin-login-submit">Update Password</button>
+            </div>
+          </form>
+
+          <p id="adminResetMessage" class="message admin-login-message"></p>
+          <div class="admin-card-divider"></div>
+
+          <div class="admin-panel-head" id="change-admin">
+            <span class="admin-panel-kicker">Change Admin</span>
+            <h2>Update Admin Access</h2>
+            <p class="admin-auth-subtitle">
+              Previous admin ka username, email ya phone sahi hona chahiye. Uske baad reset code ke saath
+              naya username, email, phone aur password update hoga.
+            </p>
+          </div>
+
+          <form id="adminChangeForm" class="form admin-login-form">
+            <label class="admin-field">Previous Admin Username / Email / Phone
+              <input type="text" name="previousLogin" placeholder="oldadmin@servicehub.com or 9876543210" required />
+            </label>
+            <label class="admin-field">Reset Code
+              <input
+                type="text"
+                name="resetCode"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="Enter reset code"
+                required
+              />
+            </label>
+            <label class="admin-field">New Username
+              <input type="text" name="newUsername" placeholder="newadmin" required />
+            </label>
+            <label class="admin-field">New Email
+              <input type="email" name="newEmail" placeholder="newadmin@servicehub.com" required />
+            </label>
+            <label class="admin-field">New Phone
+              <input type="text" name="newPhone" inputmode="tel" placeholder="9876543210" required />
+            </label>
+            <label class="admin-field">New Password
+              <input type="password" name="newPassword" minlength="6" placeholder="Enter new password" required />
+            </label>
+            <button type="submit" class="admin-login-submit">Update Admin Access</button>
+          </form>
+
+          <p id="adminChangeMessage" class="message admin-login-message"></p>
+          <a href="admin-login.html" class="admin-reset-toggle admin-back-link">Back to login</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

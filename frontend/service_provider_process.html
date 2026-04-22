@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Provider Access | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="provider">
+  <header class="topbar provider-topbar">
+    <div class="provider-head-left">
+      <div class="provider-brand">
+        <span class="provider-logo live-logo" aria-label="Support logo">SH</span>
+        <span class="provider-brand-text">Service Provider</span>
+      </div>
+    </div>
+    <div class="provider-head-right">
+      <div class="customer-controls">
+        <a href="customer.html" class="provider-cta-btn">Back to Customer</a>
+        <label class="theme-switch" for="providerThemeSwitch" aria-label="Toggle dark mode">
+          <input type="checkbox" id="providerThemeSwitch" />
+          <span class="theme-icon sun">&#9728;</span>
+          <span class="theme-icon moon">&#9790;</span>
+          <span class="theme-slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container provider-page">
+    <section id="providerAuthPanel" class="panel provider-auth-panel provider-auth-panel-only">
+      <div class="provider-auth-grid">
+        <div class="provider-auth-copy">
+          <p class="provider-kicker">Provider Access</p>
+          <h1>Login ya register karke hi next page open hoga</h1>
+          <p class="section-meta">Ye sirf service provider access page hai. Register ya login successful hote hi hum aapko automatically agle page par bhej denge.</p>
+          <div class="provider-auth-points">
+            <article>
+              <strong>New Provider</strong>
+              <span>Registration ke baad onboarding details page open hoga.</span>
+            </article>
+            <article>
+              <strong>Existing Provider</strong>
+              <span>Login ke baad onboarding ya workspace directly open hoga.</span>
+            </article>
+            <article>
+              <strong>Approval Required</strong>
+              <span>Admin approval se pehle customer ko aapka service aur details visible nahi hongi.</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="auth-card provider-auth-card">
+          <h3>Service Provider Access</h3>
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab provider-auth-tab active" data-auth-tab="register">Register</button>
+            <button type="button" class="auth-tab provider-auth-tab" data-auth-tab="login">Login</button>
+          </div>
+
+          <form id="providerRegisterForm" class="auth-form provider-auth-form active" data-auth-panel="register">
+            <label>Full Name
+              <input type="text" name="name" placeholder="Enter full name" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" placeholder="Enter your email" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" placeholder="Create password" required />
+            </label>
+            <button type="submit">Register as Provider</button>
+          </form>
+
+          <form id="providerLoginForm" class="auth-form provider-auth-form" data-auth-panel="login">
+            <label>Email
+              <input type="email" name="email" placeholder="Enter registered email" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" placeholder="Enter password" required />
+            </label>
+            <button type="submit">Login</button>
+          </form>
+
+          <p id="providerAuthMessage" class="auth-message"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/provider.js"></script>
+</body>
+</html>

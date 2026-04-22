@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="provider">
+  <header class="topbar provider-topbar">
+    <div class="provider-head-left">
+      <div class="provider-brand">
+        <span class="provider-logo">SH</span>
+        <span class="provider-brand-text">Service Hub</span>
+      </div>
+    </div>
+    <div class="provider-head-right">
+      <div class="customer-controls">
+        <a href="customer.html" class="provider-cta-btn">Back to Customer</a>
+        <a href="service_provider_process.html" class="provider-cta-btn">Provider Process</a>
+        <a href="provider_workspace.html" data-provider-workspace-link class="provider-cta-btn">Provider Workspace</a>
+        <label class="theme-switch" for="providerThemeSwitch" aria-label="Toggle dark mode">
+          <input type="checkbox" id="providerThemeSwitch" />
+          <span class="theme-icon sun">☀</span>
+          <span class="theme-icon moon">☾</span>
+          <span class="theme-slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container provider-page">
+    <section class="panel provider-hero-panel">
+      <div class="provider-hero-copy">
+        <p class="provider-kicker">Grow With Service Hub</p>
+        <h1>Build a trusted provider profile that looks professional</h1>
+        <p>
+          Join the platform, upload your business documents, highlight your service expertise,
+          and get discovered by customers faster.
+        </p>
+        <div class="provider-hero-points">
+          <span>Verified profile badge</span>
+          <span>Document upload support</span>
+          <span>Area and pricing setup</span>
+          <span>Customer-ready listing card</span>
+        </div>
+      </div>
+      <div class="provider-hero-stats">
+        <article class="provider-stat-box">
+          <p>Total Providers</p>
+          <h3 id="providerTotalCount">0</h3>
+          <span>Live registered accounts</span>
+        </article>
+        <article class="provider-stat-box">
+          <p>Active Profiles</p>
+          <h3 id="providerActiveCount">0</h3>
+          <span>Approved and visible to customers</span>
+        </article>
+        <article class="provider-stat-box">
+          <p>Docs Submitted</p>
+          <h3 id="providerDocsCount">0</h3>
+          <span>Ready for admin review</span>
+        </article>
+        <article class="provider-stat-box">
+          <p>Pending Approval</p>
+          <h3 id="providerPendingCount">0</h3>
+          <span>Waiting in admin verification queue</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="provider-main-grid">
+      <section class="panel provider-form-panel">
+        <div class="provider-section-head">
+          <div>
+            <p class="provider-mini-tag">Onboarding Form</p>
+            <h2>Create Provider Account</h2>
+            <p class="section-meta">Fill your business profile, service details, and upload supporting files.</p>
+          </div>
+          <div class="provider-form-badge">Professional Profile Setup</div>
+        </div>
+
+        <form id="providerForm" class="form provider-form">
+          <div class="provider-form-grid">
+            <label>Business / Name
+              <input type="text" name="name" placeholder="Enter business or personal name" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" placeholder="Enter active email" required />
+            </label>
+            <label>Phone
+              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="Enter 10 digit phone number" required />
+            </label>
+            <label>Primary Category
+              <select name="category" id="providerCategory" required></select>
+            </label>
+            <label>Service Area
+              <input type="text" name="area" placeholder="City / locality / PIN area" required />
+            </label>
+            <label>Experience (years)
+              <input type="number" min="0" name="experience" placeholder="e.g. 5" required />
+            </label>
+            <label>Service Mode
+              <select name="serviceMode">
+                <option value="Home Visit">Home Visit</option>
+                <option value="Shop / Outlet">Shop / Outlet</option>
+                <option value="Both">Both</option>
+              </select>
+            </label>
+            <label>Starting Price
+              <input type="text" name="basePrice" placeholder="e.g. 499" />
+            </label>
+            <label>Availability
+              <select name="availability">
+                <option value="Available Today">Available Today</option>
+                <option value="Available Tomorrow">Available Tomorrow</option>
+                <option value="By Appointment">By Appointment</option>
+              </select>
+            </label>
+            <label>Portfolio / Website
+              <input type="url" name="portfolio" placeholder="https://your-portfolio-link.com" />
+            </label>
+          </div>
+
+          <label>Service Description
+            <textarea name="description" rows="5" placeholder="Write a short professional summary about your service quality, specializations, and customer experience." required></textarea>
+          </label>
+
+          <div class="provider-upload-grid">
+            <label class="provider-file-field">Upload ID / License / Certificate
+              <input type="file" id="providerDocuments" name="documents" accept=".pdf,.jpg,.jpeg,.png" multiple />
+              <span id="providerDocumentsInfo" class="provider-file-note">PDF, JPG, PNG supported. Multiple files allowed.</span>
+            </label>
+            <label class="provider-file-field">Upload Profile Photo / Logo
+              <input type="file" id="providerProfileImage" name="profileImage" accept=".jpg,.jpeg,.png,.webp" />
+              <span id="providerProfileImageInfo" class="provider-file-note">Optional image for better listing appearance.</span>
+            </label>
+          </div>
+
+          <label class="provider-consent">
+            <input type="checkbox" name="termsAccepted" required />
+            <span>I confirm that the submitted details and uploaded files are valid for verification.</span>
+          </label>
+
+          <div class="provider-form-actions">
+            <button type="submit">Create Professional Profile</button>
+            <button type="reset" class="secondary-btn" id="providerFormResetBtn">Reset Form</button>
+          </div>
+        </form>
+        <p id="providerMessage" class="message"></p>
+      </section>
+
+      <aside class="provider-side-stack">
+        <section class="panel provider-side-panel">
+          <div class="provider-section-head compact">
+            <div>
+              <p class="provider-mini-tag">Process Status</p>
+              <h2>Verification Gate</h2>
+              <p id="providerApprovalSummary" class="section-meta">Submit details to send your profile for admin verification.</p>
+            </div>
+          </div>
+          <p id="providerActionGate" class="provider-process-gate">Customer access remains locked until admin approval is completed.</p>
+          <div id="providerLatestTimeline" class="provider-process-timeline"></div>
+        </section>
+
+        <section class="panel provider-side-panel">
+          <div class="provider-section-head compact">
+            <div>
+              <p class="provider-mini-tag">Why It Matters</p>
+              <h2>Profile Quality Checklist</h2>
+            </div>
+          </div>
+          <div class="provider-checklist">
+            <article>
+              <h3>Strong first impression</h3>
+              <p>Add a clear service summary and logo/photo so customers trust the profile faster.</p>
+            </article>
+            <article>
+              <h3>Document readiness</h3>
+              <p>Upload certificates or ID proof to move your profile toward verification.</p>
+            </article>
+            <article>
+              <h3>Pricing clarity</h3>
+              <p>Set a starting price and service mode so customers understand your offer instantly.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel provider-side-panel">
+          <div class="provider-section-head compact">
+            <div>
+              <p class="provider-mini-tag">Live Directory</p>
+              <h2>Registered Providers</h2>
+            </div>
+          </div>
+          <div id="providerList" class="list provider-directory-list"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div id="providerRejectModal" class="provider-modal" aria-hidden="true">
+    <div class="provider-modal-card provider-reject-modal-card" role="dialog" aria-modal="true" aria-labelledby="providerRejectTitle">
+      <button type="button" id="providerRejectClose" class="provider-modal-close" aria-label="Close">×</button>
+      <span class="provider-reject-pill">Rejected</span>
+      <h3 id="providerRejectTitle">Provider profile rejected</h3>
+      <p id="providerRejectStatus" class="section-meta">Rejected by Admin</p>
+      <div class="provider-reject-reason-box">
+        <strong>Admin Reason</strong>
+        <p id="providerRejectReason">Admin ne reason share kiya hai.</p>
+      </div>
+      <div class="provider-modal-actions">
+        <button type="button" id="providerRejectOkay">Theek hai</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/provider.js"></script>
+</body>
+</html>

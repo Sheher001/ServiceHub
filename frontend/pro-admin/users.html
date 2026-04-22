@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management | Service Hub Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-admin-page="users">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SH</div>
+        <div class="brand-text">
+          <h1>Service Hub</h1>
+          <p>Admin Console</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Sidebar">
+        <a href="index.html" class="menu-item" data-menu="Dashboard">
+          <span class="menu-icon" aria-hidden="true">&#128202;</span>
+          <span class="menu-label">Dashboard</span>
+        </a>
+        <a href="users.html" class="menu-item active" data-menu="Users">
+          <span class="menu-icon" aria-hidden="true">&#128101;</span>
+          <span class="menu-label">Users</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Service Providers">
+          <span class="menu-icon" aria-hidden="true">&#129520;</span>
+          <span class="menu-label">Service Providers</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Services">
+          <span class="menu-icon" aria-hidden="true">&#128736;</span>
+          <span class="menu-label">Services</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Bookings">
+          <span class="menu-icon" aria-hidden="true">&#128197;</span>
+          <span class="menu-label">Bookings</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Payments">
+          <span class="menu-icon" aria-hidden="true">&#128179;</span>
+          <span class="menu-label">Payments</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Reviews">
+          <span class="menu-icon" aria-hidden="true">&#11088;</span>
+          <span class="menu-label">Reviews</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Settings">
+          <span class="menu-icon" aria-hidden="true">&#9881;</span>
+          <span class="menu-label">Settings</span>
+        </a>
+        <a href="#" class="menu-item menu-item-logout" data-menu="Logout">
+          <span class="menu-icon" aria-hidden="true">&#128682;</span>
+          <span class="menu-label">Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main-layout" id="mainLayout">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="sidebarToggle"
+            class="icon-btn"
+            aria-label="Toggle Sidebar"
+            aria-expanded="true"
+          >
+            &#9776;
+          </button>
+          <h2>Service Hub Admin Panel</h2>
+        </div>
+
+        <div class="topbar-right">
+          <form class="search-wrap" role="search">
+            <input type="search" placeholder="Search users, bookings, services..." aria-label="Search" />
+          </form>
+          <label class="theme-switch admin-theme-switch" title="Theme Toggle">
+            <input type="checkbox" id="adminThemeSwitch" aria-label="Toggle dark mode" />
+            <span class="theme-slider"></span>
+            <span class="theme-icon sun">&#9728;</span>
+            <span class="theme-icon moon">&#9790;</span>
+          </label>
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            &#128276;
+          </button>
+
+          <div class="profile-menu">
+            <button type="button" id="profileMenuBtn" class="profile-trigger" aria-expanded="false">
+              <img
+                src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&w=120&q=80"
+                alt="Admin Profile"
+              />
+              <span>Admin</span>
+            </button>
+            <div id="profileDropdown" class="profile-dropdown" hidden>
+              <button type="button">My Profile</button>
+              <button type="button">Account Settings</button>
+              <button type="button">Help Center</button>
+              <button type="button" class="danger">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content users-page" id="usersPage">
+        <section class="users-page-head">
+          <div>
+            <p class="users-breadcrumb">Dashboard &gt; Users</p>
+            <h1>User Management</h1>
+          </div>
+          <button type="button" id="openAddUserModalBtn" class="table-btn users-add-btn">
+            &#10133; Add New User
+          </button>
+        </section>
+
+        <section class="users-stats-grid" aria-label="User statistics">
+          <article class="users-mini-card">
+            <div class="users-mini-icon">&#128101;</div>
+            <div>
+              <h3 id="usersTotalCount">0</h3>
+              <p>Total Users</p>
+              <small>All registered users</small>
+            </div>
+          </article>
+          <article class="users-mini-card">
+            <div class="users-mini-icon">&#9989;</div>
+            <div>
+              <h3 id="usersActiveCount">0</h3>
+              <p>Active Users</p>
+              <small>Currently active accounts</small>
+            </div>
+          </article>
+          <article class="users-mini-card">
+            <div class="users-mini-icon">&#127881;</div>
+            <div>
+              <h3 id="usersNewMonthCount">0</h3>
+              <p>New This Month</p>
+              <small>Fresh registrations</small>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-card users-filter-bar">
+          <div class="users-filter-grid">
+            <label class="users-field">
+              <span>Search User</span>
+              <input id="usersSearchInput" type="search" placeholder="Search by name or email" />
+            </label>
+            <label class="users-field">
+              <span>Filter</span>
+              <select id="usersStatusFilter">
+                <option value="all">All Users</option>
+                <option value="active">Active Users</option>
+                <option value="inactive">Inactive Users</option>
+                <option value="recent">Recently Registered</option>
+              </select>
+            </label>
+            <div class="users-refresh-wrap">
+              <button type="button" id="usersRefreshBtn" class="table-btn">&#10227; Refresh</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card table-panel users-table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Profile</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Mobile Number</th>
+                  <th>City</th>
+                  <th>Registration Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="userViewModal" class="users-modal" hidden>
+    <div class="users-modal-card" role="dialog" aria-modal="true" aria-labelledby="userViewModalTitle">
+      <div class="users-modal-head">
+        <h3 id="userViewModalTitle">User Details</h3>
+        <button type="button" class="icon-btn users-close-btn" data-close-modal="userViewModal">&#10005;</button>
+      </div>
+      <div class="users-detail-grid">
+        <img id="viewUserImage" src="" alt="User profile" class="users-detail-avatar" />
+        <div class="users-detail-copy">
+          <h4 id="viewUserName">-</h4>
+          <p><strong>Email:</strong> <span id="viewUserEmail">-</span></p>
+          <p><strong>Phone:</strong> <span id="viewUserPhone">-</span></p>
+          <p><strong>Address:</strong> <span id="viewUserAddress">-</span></p>
+          <p><strong>Registered:</strong> <span id="viewUserRegistered">-</span></p>
+          <p><strong>Total Bookings:</strong> <span id="viewUserBookings">0</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="addUserModal" class="users-modal" hidden>
+    <div class="users-modal-card" role="dialog" aria-modal="true" aria-labelledby="addUserModalTitle">
+      <div class="users-modal-head">
+        <h3 id="addUserModalTitle">Add New User</h3>
+        <button type="button" class="icon-btn users-close-btn" data-close-modal="addUserModal">&#10005;</button>
+      </div>
+      <form id="addUserForm" class="users-form">
+        <label>Full Name
+          <input type="text" name="fullName" placeholder="Enter full name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="Enter email address" required />
+        </label>
+        <label>Phone Number
+          <input type="tel" name="phone" placeholder="Enter phone number" required />
+        </label>
+        <label>City
+          <input type="text" name="city" placeholder="Enter city" required />
+        </label>
+        <label>Password
+          <input type="password" name="password" minlength="6" placeholder="Enter password" required />
+        </label>
+        <label>Status
+          <select name="status" required>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </label>
+        <p id="addUserFormMessage" class="users-form-message"></p>
+        <div class="users-form-actions">
+          <button type="button" class="table-btn" data-close-modal="addUserModal">Cancel</button>
+          <button type="submit" class="table-btn users-add-btn">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

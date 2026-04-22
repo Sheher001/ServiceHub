@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="customer">
+  <header class="topbar customer-topbar">
+    <div class="customer-head-left">
+      <div class="customer-brand">
+        <span class="customer-logo">SH</span>
+        <span class="customer-brand-text">Service Hub</span>
+      </div>
+      <p class="header-pin-status">Customer Support and Help Center</p>
+    </div>
+    <div class="customer-head-right">
+      <div class="customer-controls">
+        <a href="customer.html" class="provider-cta-btn">Back to Customer</a>
+        <label class="theme-switch" for="themeSwitchSupport" aria-label="Toggle dark mode">
+          <input type="checkbox" id="themeSwitchSupport" />
+          <span class="theme-icon sun">☀</span>
+          <span class="theme-icon moon">☾</span>
+          <span class="theme-slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container">
+    <section class="panel provider-hero-panel">
+      <div class="provider-hero-copy">
+        <p class="provider-kicker">Help Center</p>
+        <h1>Resolve issues fast with guided support</h1>
+        <p>
+          Select your issue type and follow quick steps. Need more help? Raise a ticket and our team will respond.
+        </p>
+        <div class="provider-hero-points">
+          <span>Live updates</span>
+          <span>Ticket tracking</span>
+          <span>Verified providers</span>
+        </div>
+      </div>
+      <div class="provider-hero-stats">
+        <div class="provider-stat-box">
+          <p>Avg Response</p>
+          <h3>30 mins</h3>
+          <span>9 AM - 8 PM support</span>
+        </div>
+        <div class="provider-stat-box">
+          <p>Resolution Rate</p>
+          <h3>94%</h3>
+          <span>Within 24 hours</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Quick Help Topics</h2>
+        <p class="section-meta">Choose an issue to view steps</p>
+      </div>
+      <div class="quick-service-grid">
+        <article class="quick-service-card">
+          <div class="quick-service-top">
+            <span class="quick-service-icon" aria-hidden="true">🔐</span>
+            <div>
+              <h3>Login and Account</h3>
+              <p>Reset password, OTP issues, or account locked.</p>
+            </div>
+          </div>
+          <button type="button">View Steps</button>
+        </article>
+        <article class="quick-service-card">
+          <div class="quick-service-top">
+            <span class="quick-service-icon" aria-hidden="true">📍</span>
+            <div>
+              <h3>Location and PIN</h3>
+              <p>Update PIN, find nearby services, or map issues.</p>
+            </div>
+          </div>
+          <button type="button">View Steps</button>
+        </article>
+        <article class="quick-service-card">
+          <div class="quick-service-top">
+            <span class="quick-service-icon" aria-hidden="true">🧾</span>
+            <div>
+              <h3>Booking and Payment</h3>
+              <p>Booking stuck, refund status, or payment failed.</p>
+            </div>
+          </div>
+          <button type="button">View Steps</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="faq">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-meta">Most common issues, solved fast</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I reset my password?</summary>
+          <p>Click Login, choose Forgot Password, and enter your registered email. Use the OTP to set a new password.</p>
+        </details>
+        <details>
+          <summary>My booking is stuck. What should I do?</summary>
+          <p>Refresh the page, confirm your PIN, and try selecting the category again. If it persists, raise a ticket.</p>
+        </details>
+        <details>
+          <summary>Provider is late or not responding.</summary>
+          <p>Check the booking status in your dashboard. You can reassign or cancel from the ticket flow.</p>
+        </details>
+        <details>
+          <summary>Payment failed but money deducted.</summary>
+          <p>Transaction will auto-reverse within 3-5 business days. Share the payment ID in a ticket for faster review.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel split" id="raise-ticket">
+      <div>
+        <div class="section-head">
+          <h2>Raise a Ticket</h2>
+          <p class="section-meta">Share details and we will follow up quickly</p>
+        </div>
+        <form class="form">
+          <label>Full Name
+            <input type="text" name="name" placeholder="Enter your name" required />
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="Enter your email" required />
+          </label>
+          <label>Issue Type
+            <select name="issue" required>
+              <option value="">Select issue type</option>
+              <option>Login / OTP</option>
+              <option>Booking / Service</option>
+              <option>Payment / Refund</option>
+              <option>Provider Delay</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea name="message" placeholder="Describe your issue in detail" required></textarea>
+          </label>
+          <button type="submit">Submit Ticket</button>
+        </form>
+      </div>
+      <div id="live-chat">
+        <div class="section-head">
+          <h2>Live Chat</h2>
+          <p class="section-meta">Instant support for urgent issues</p>
+        </div>
+        <div class="item">
+          <h3>Chat availability</h3>
+          <p>9:00 AM - 8:00 PM (Mon-Sun)</p>
+          <button type="button">Start Live Chat</button>
+        </div>
+        <div class="item">
+          <h3>Support Contact</h3>
+          <p>Email: support@servicehub.local</p>
+          <p>Phone: +91 99999 00000</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="customer-footer">
+    <div class="customer-footer-wrap container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="customer-brand">
+            <span class="customer-logo">SH</span>
+            <span class="customer-brand-text">Service Hub</span>
+          </div>
+          <p>We are here to help you with every service request.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Help Links</h4>
+          <div class="footer-links">
+            <a href="#faq">FAQ</a>
+            <a href="#raise-ticket">Raise Ticket</a>
+            <a href="#live-chat">Live Chat</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Support Hours</h4>
+          <p>Available: 9:00 AM - 8:00 PM</p>
+          <p>Email: support@servicehub.local</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span id="footerYear"></span> Service Hub. All rights reserved.</p>
+        <a href="customer.html" class="ghost-btn">Back to Customer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/shared.js"></script>
+</body>
+</html>

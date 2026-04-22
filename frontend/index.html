@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div>
+      <h1>Service Hub</h1>
+      <p>Find local professionals and manage services in one place.</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="customer.html">Customer</a>
+      <a href="service_provider_process.html">Provider</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page container">
+    <section class="panel home-hero">
+      <div>
+        <p class="home-kicker">All-in-one Local Services</p>
+        <h2>Book, provide, and manage home services faster</h2>
+        <p>
+          From electrician and AC repair to home cleaning and appliance support,
+          Service Hub connects customers, providers, and admin controls in one workflow.
+        </p>
+        <a href="customer.html" class="home-primary-btn">Start as Customer</a>
+      </div>
+      <div class="grid-3 home-portals">
+        <a class="card action home-portal-card" href="customer.html">
+          <h3>Customer Portal</h3>
+          <p>Search services, raise requests, and track updates.</p>
+        </a>
+        <a class="card action home-portal-card" href="service_provider_process.html">
+          <h3>Provider Portal</h3>
+          <p>Create profile, choose category, and serve local clients.</p>
+        </a>
+        <a class="card action home-portal-card" href="admin-login.html">
+          <h3>Admin Portal</h3>
+          <p>Control provider activity and monitor service requests.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="home-stats">
+        <article class="home-stat-card">
+          <h3>12+</h3>
+          <p>Service Categories</p>
+        </article>
+        <article class="home-stat-card">
+          <h3>3</h3>
+          <p>Dedicated Portals</p>
+        </article>
+        <article class="home-stat-card">
+          <h3>24x7</h3>
+          <p>Request Tracking</p>
+        </article>
+        <article class="home-stat-card">
+          <h3>Fast</h3>
+          <p>Category Matching</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Popular Service Types</h2>
+        <p class="section-meta">Quickly available in most local areas</p>
+      </div>
+      <div class="home-service-list">
+        <span>Electrician</span>
+        <span>Home Cleaning</span>
+        <span>AC Service</span>
+        <span>AC Repair</span>
+        <span>Hair Cutting</span>
+        <span>Plumber</span>
+        <span>Appliance Repair</span>
+        <span>Pest Control</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>How It Works</h2>
+        <p class="section-meta">Simple 3-step flow for every request</p>
+      </div>
+      <div class="home-flow">
+        <article class="home-flow-card">
+          <h3>1. Choose Service</h3>
+          <p>Select category and submit requirement from customer portal.</p>
+        </article>
+        <article class="home-flow-card">
+          <h3>2. Provider Assigned</h3>
+          <p>Relevant providers are listed and can handle your request.</p>
+        </article>
+        <article class="home-flow-card">
+          <h3>3. Track Status</h3>
+          <p>Admin and customer can monitor progress till completion.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="customer-footer">
+    <div class="customer-footer-wrap container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="customer-brand">
+            <span class="customer-logo">SH</span>
+            <span class="customer-brand-text">Service Hub</span>
+          </div>
+          <p>Book trusted local services faster with a simple and user-friendly platform.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="customer.html">Start Booking</a>
+            <a href="service_provider_process.html">Become a Provider</a>
+            <a href="admin-login.html">Admin Login</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <p>Available: 9:00 AM - 8:00 PM</p>
+          <p>Email: support@servicehub.local</p>
+          <form id="footerSubscribeForm" class="footer-subscribe">
+            <input type="email" name="email" placeholder="Enter email for updates" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="footerSubscribeMsg" class="footer-subscribe-msg"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span id="footerYear"></span> Service Hub. All rights reserved.</p>
+        <button type="button" id="backToTop" class="ghost-btn">Back to Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Workspace | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="provider-workspace">
+  <header class="topbar provider-topbar">
+    <div class="provider-head-left">
+      <div class="provider-brand">
+        <span class="provider-logo">SH</span>
+        <span class="provider-brand-text">Provider Workspace</span>
+      </div>
+    </div>
+    <div class="provider-head-right">
+      <div class="customer-controls">
+        <a href="provider_onboarding.html" data-provider-onboarding-link class="provider-cta-btn">Onboarding Form</a>
+        <a href="customer.html" class="provider-cta-btn">Customer Home</a>
+        <label class="theme-switch" for="providerThemeSwitch" aria-label="Toggle dark mode">
+          <input type="checkbox" id="providerThemeSwitch" />
+          <span class="theme-icon sun">&#9728;</span>
+          <span class="theme-icon moon">&#9790;</span>
+          <span class="theme-slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container provider-page">
+    <section class="panel provider-workspace-hero">
+      <div>
+        <p class="provider-kicker">Professional Control Center</p>
+        <h1 id="providerWorkspaceName">Provider workspace</h1>
+        <p id="providerWorkspaceSubline" class="section-meta">Manage services, timing, pricing and your store profile from one place.</p>
+      </div>
+      <div class="provider-workspace-stats">
+        <article>
+          <span>Services</span>
+          <strong id="providerWorkspaceServiceCount">0</strong>
+        </article>
+        <article>
+          <span>Timing</span>
+          <strong id="providerWorkspaceTiming">Not set</strong>
+        </article>
+        <article>
+          <span>Starting Price</span>
+          <strong id="providerWorkspacePrice">Not set</strong>
+        </article>
+        <article>
+          <span>Status</span>
+          <strong id="providerWorkspaceStatus">Pending</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="provider-workspace-grid">
+      <section class="panel provider-workspace-panel">
+        <div class="provider-section-head compact">
+          <div>
+            <p class="provider-mini-tag">Snapshot</p>
+            <h2>Business Snapshot</h2>
+            <p id="providerWorkspaceNotice" class="section-meta">Provider summary yahan dikhegi.</p>
+          </div>
+        </div>
+        <div class="provider-workspace-summary">
+          <article>
+            <span>Store Address</span>
+            <strong id="providerWorkspaceAddress">Not set</strong>
+          </article>
+          <article>
+            <span>Workspace Tips</span>
+            <p>Services ko clear rakho, timing realistic rakho, pricing transparent rakho.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel provider-workspace-panel">
+        <div class="provider-section-head compact">
+          <div>
+            <p class="provider-mini-tag">Add Service</p>
+            <h2>Service Catalog</h2>
+            <p class="section-meta">Jo services aap offer karte hain unhe add karein.</p>
+          </div>
+        </div>
+        <form id="providerWorkspaceServicesForm" class="provider-workspace-form">
+          <div class="provider-inline-entry">
+            <input type="text" id="providerWorkspaceServiceInput" placeholder="e.g. Wall Painting, Putty Finish, Texture Paint" />
+            <button type="submit">Save Services</button>
+          </div>
+          <div id="providerWorkspaceServiceTags" class="provider-service-chip-list"></div>
+        </form>
+      </section>
+
+      <section class="panel provider-workspace-panel">
+        <div class="provider-section-head compact">
+          <div>
+            <p class="provider-mini-tag">Appointment</p>
+            <h2>Appointment Timing</h2>
+            <p class="section-meta">Customer booking ke liye available days aur slots set karein.</p>
+          </div>
+        </div>
+        <form id="providerWorkspaceTimingForm" class="provider-workspace-form">
+          <div class="provider-form-grid">
+            <label>Available Days
+              <input type="text" name="appointmentDays" placeholder="Mon-Sat or Daily" />
+            </label>
+            <label>Slot Duration (minutes)
+              <select name="slotDuration">
+                <option value="">Select slot</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+                <option value="60">60</option>
+                <option value="90">90</option>
+              </select>
+            </label>
+            <label>Start Time
+              <input type="time" name="appointmentStart" />
+            </label>
+            <label>End Time
+              <input type="time" name="appointmentEnd" />
+            </label>
+          </div>
+          <div class="provider-workspace-actions">
+            <button type="submit">Save Timing</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel provider-workspace-panel">
+        <div class="provider-section-head compact">
+          <div>
+            <p class="provider-mini-tag">Pricing & Store</p>
+            <h2>Business Details</h2>
+            <p class="section-meta">Pricing, address aur main contact details update karein.</p>
+          </div>
+        </div>
+        <form id="providerWorkspaceBusinessForm" class="provider-workspace-form">
+          <div class="provider-form-grid">
+            <label>Main Phone
+              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="10 digit phone" />
+            </label>
+            <label>Starting Price
+              <input type="text" name="basePrice" placeholder="e.g. 499 onwards" />
+            </label>
+            <label>City
+              <input type="text" name="city" placeholder="City" />
+            </label>
+            <label>PIN Code
+              <input type="text" name="pinCode" inputmode="numeric" maxlength="6" placeholder="PIN code" />
+            </label>
+            <label>Service Area
+              <input type="text" name="area" placeholder="City / area" />
+            </label>
+            <label>Store Address
+              <input type="text" name="storeAddress" placeholder="Full store / office address" />
+            </label>
+          </div>
+          <label>Pricing Note
+            <textarea name="pricingNote" rows="4" placeholder="e.g. Site visit extra, material separate, emergency booking surcharge"></textarea>
+          </label>
+          <div class="provider-workspace-actions">
+            <button type="submit">Save Business Details</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <p id="providerWorkspaceMessage" class="message"></p>
+  </main>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/provider.js"></script>
+</body>
+</html>

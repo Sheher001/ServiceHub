@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Hub Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-admin-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SH</div>
+        <div class="brand-text">
+          <h1>Service Hub</h1>
+          <p>Admin Console</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Sidebar">
+        <a href="index.html" class="menu-item active" data-menu="Dashboard">
+          <span class="menu-icon" aria-hidden="true">&#128202;</span>
+          <span class="menu-label">Dashboard</span>
+        </a>
+        <a href="users.html" class="menu-item" data-menu="Users">
+          <span class="menu-icon" aria-hidden="true">&#128101;</span>
+          <span class="menu-label">Users</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Service Providers">
+          <span class="menu-icon" aria-hidden="true">&#129520;</span>
+          <span class="menu-label">Service Providers</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Services">
+          <span class="menu-icon" aria-hidden="true">&#128736;</span>
+          <span class="menu-label">Services</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Bookings">
+          <span class="menu-icon" aria-hidden="true">&#128197;</span>
+          <span class="menu-label">Bookings</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Payments">
+          <span class="menu-icon" aria-hidden="true">&#128179;</span>
+          <span class="menu-label">Payments</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Reviews">
+          <span class="menu-icon" aria-hidden="true">&#11088;</span>
+          <span class="menu-label">Reviews</span>
+        </a>
+        <a href="#" class="menu-item" data-menu="Settings">
+          <span class="menu-icon" aria-hidden="true">&#9881;</span>
+          <span class="menu-label">Settings</span>
+        </a>
+        <a href="#" class="menu-item menu-item-logout" data-menu="Logout">
+          <span class="menu-icon" aria-hidden="true">&#128682;</span>
+          <span class="menu-label">Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main-layout" id="mainLayout">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="sidebarToggle"
+            class="icon-btn"
+            aria-label="Toggle Sidebar"
+            aria-expanded="true"
+          >
+            &#9776;
+          </button>
+          <h2>Service Hub Admin Panel</h2>
+        </div>
+
+        <div class="topbar-right">
+          <form class="search-wrap" role="search">
+            <input type="search" placeholder="Search users, bookings, services..." aria-label="Search" />
+          </form>
+
+          <label class="theme-switch admin-theme-switch" title="Theme Toggle">
+            <input type="checkbox" id="adminThemeSwitch" aria-label="Toggle dark mode" />
+            <span class="theme-slider"></span>
+            <span class="theme-icon sun">&#9728;</span>
+            <span class="theme-icon moon">&#9790;</span>
+          </label>
+
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            &#128276;
+          </button>
+
+          <div class="profile-menu">
+            <button type="button" id="profileMenuBtn" class="profile-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="profileDropdown">
+              <img
+                src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&w=120&q=80"
+                alt="Admin Profile"
+              />
+              <span>Admin</span>
+            </button>
+            <div id="profileDropdown" class="profile-dropdown" hidden>
+              <button type="button" data-profile-action="my-profile">My Profile</button>
+              <button type="button" data-profile-action="account-settings">Account Settings</button>
+              <button type="button" data-profile-action="help-center">Help Center</button>
+              <button type="button" data-profile-action="sign-out" class="danger">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <section class="admin-view active" data-view="dashboard">
+          <section class="admin-hero">
+            <article class="admin-hero-card">
+              <div class="admin-hero-copy">
+                <span class="admin-hero-kicker">Operations Snapshot</span>
+                <h3>Provider onboarding, bookings, and service quality in one command center.</h3>
+                <p>
+                  Newly submitted provider requests now surface in a dedicated approval inbox so the admin team can
+                  review, verify documents, and activate profiles quickly.
+                </p>
+              </div>
+              <div class="admin-hero-metrics">
+                <div class="admin-hero-metric">
+                  <span>Pending approvals</span>
+                  <strong id="adminHeroPendingProviders">0</strong>
+                </div>
+                <div class="admin-hero-metric">
+                  <span>Pending bookings</span>
+                  <strong id="adminHeroPendingBookings">0</strong>
+                </div>
+                <div class="admin-hero-metric">
+                  <span>Active providers</span>
+                  <strong id="adminHeroActiveProviders">0</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="stats-grid" aria-label="Dashboard statistics">
+            <article class="stat-card">
+              <div class="stat-icon">&#128101;</div>
+              <div class="stat-copy">
+                <h3>Total Users</h3>
+                <p class="stat-number">24,950</p>
+                <p class="stat-meta">+8.4% vs last month</p>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">&#128736;</div>
+              <div class="stat-copy">
+                <h3>Total Services</h3>
+                <p class="stat-number">312</p>
+                <p class="stat-meta">14 new services this week</p>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">&#128197;</div>
+              <div class="stat-copy">
+                <h3>Total Bookings</h3>
+                <p class="stat-number">5,781</p>
+                <p class="stat-meta">72% completion rate</p>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">&#128176;</div>
+              <div class="stat-copy">
+                <h3>Total Revenue</h3>
+                <p class="stat-number">&#8377;12,48,000</p>
+                <p class="stat-meta">&#8377;1,92,000 this month</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="charts-grid" aria-label="Analytics charts">
+            <article class="panel-card">
+              <div class="panel-head">
+                <h3>Booking Statistics</h3>
+                <p>Monthly booking trend</p>
+              </div>
+              <canvas id="bookingChart" aria-label="Booking statistics chart" role="img"></canvas>
+            </article>
+            <article class="panel-card">
+              <div class="panel-head">
+                <h3>Service Popularity</h3>
+                <p>Most booked services</p>
+              </div>
+              <canvas id="serviceChart" aria-label="Service popularity chart" role="img"></canvas>
+            </article>
+          </section>
+
+          <section class="panel-card approval-panel" aria-label="Provider approval inbox">
+            <div class="panel-head approval-panel-head">
+              <div>
+                <h3>Provider Approval Inbox</h3>
+                <p>Fresh onboarding submissions and document checks that need admin action.</p>
+              </div>
+              <button type="button" class="table-btn table-btn-ghost" id="providerInboxRefreshBtn">Refresh Queue</button>
+            </div>
+            <div class="approval-inbox-meta">
+              <span class="status-pill pending">Pending Review</span>
+              <span class="status-pill progress">Document Check</span>
+              <span class="status-pill success">Approved</span>
+            </div>
+            <div id="providerApprovalInbox" class="approval-inbox-grid">
+              <article class="approval-card-empty">Loading provider submissions...</article>
+            </div>
+          </section>
+
+          <section class="panel-card table-panel" aria-label="Recent bookings">
+            <div class="panel-head">
+              <h3>Recent Bookings</h3>
+              <p>Latest customer activity</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Customer Name</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                  <tr>
+                    <td>#BKG-1042</td>
+                    <td>Aarav Singh</td>
+                    <td>AC Repair</td>
+                    <td>2026-03-05</td>
+                    <td><span class="status-pill success">Completed</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">View</button>
+                      <button type="button" class="table-btn danger delete-row">Delete</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#BKG-1043</td>
+                    <td>Neha Verma</td>
+                    <td>Home Cleaning</td>
+                    <td>2026-03-05</td>
+                    <td><span class="status-pill pending">Pending</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">View</button>
+                      <button type="button" class="table-btn danger delete-row">Delete</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#BKG-1044</td>
+                    <td>Rohan Das</td>
+                    <td>Plumbing</td>
+                    <td>2026-03-04</td>
+                    <td><span class="status-pill progress">In Progress</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">View</button>
+                      <button type="button" class="table-btn danger delete-row">Delete</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#BKG-1045</td>
+                    <td>Ishita Roy</td>
+                    <td>Salon at Home</td>
+                    <td>2026-03-04</td>
+                    <td><span class="status-pill success">Completed</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">View</button>
+                      <button type="button" class="table-btn danger delete-row">Delete</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="users" hidden>
+          <section class="panel-card users-hero">
+            <div class="users-head">
+              <div>
+                <h3>User Management</h3>
+                <p>Manage customer accounts, statuses, and verification.</p>
+              </div>
+              <div class="users-tools">
+                <input type="search" placeholder="Search by name, email, phone..." />
+                <button type="button" class="table-btn">+ Add User</button>
+              </div>
+            </div>
+            <div class="users-kpi-grid">
+              <article class="users-kpi-card">
+                <p>Total Registered</p>
+                <h4>24,950</h4>
+                <span>+214 this week</span>
+              </article>
+              <article class="users-kpi-card">
+                <p>Active Users</p>
+                <h4>18,732</h4>
+                <span>75.1% active ratio</span>
+              </article>
+              <article class="users-kpi-card">
+                <p>Pending Verification</p>
+                <h4>412</h4>
+                <span>Requires KYC review</span>
+              </article>
+              <article class="users-kpi-card">
+                <p>Blocked Accounts</p>
+                <h4>38</h4>
+                <span>Flagged for policy check</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel-card table-panel users-table-panel">
+            <div class="panel-head">
+              <h3>Users List</h3>
+              <p>All customer profiles with role and status actions</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Join Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr>
+                    <td>#USR-3001</td>
+                    <td>Ritika Sharma</td>
+                    <td>ritika.s@example.com</td>
+                    <td>+91 98765 10001</td>
+                    <td>2026-02-22</td>
+                    <td><span class="status-pill success">Active</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">View</button>
+                      <button type="button" class="table-btn">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#USR-3002</td>
+                    <td>Mohit Tiwari</td>
+                    <td>mohit.t@example.com</td>
+                    <td>+91 98765 10002</td>
+                    <td>2026-02-25</td>
+                    <td><span class="status-pill pending">Pending</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">Verify</button>
+                      <button type="button" class="table-btn danger">Block</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#USR-3003</td>
+                    <td>Neelam Roy</td>
+                    <td>neelam.r@example.com</td>
+                    <td>+91 98765 10003</td>
+                    <td>2026-03-01</td>
+                    <td><span class="status-pill progress">Review</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">Details</button>
+                      <button type="button" class="table-btn danger">Suspend</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#USR-3004</td>
+                    <td>Abhinav Das</td>
+                    <td>abhinav.d@example.com</td>
+                    <td>+91 98765 10004</td>
+                    <td>2026-03-03</td>
+                    <td><span class="status-pill success">Active</span></td>
+                    <td class="row-actions">
+                      <button type="button" class="table-btn">View</button>
+                      <button type="button" class="table-btn">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="service-providers" hidden>
+          <section class="panel-card providers-hero">
+            <div class="providers-head">
+              <div>
+                <h3>Service Provider Hub</h3>
+                <p>Track onboarding, KYC, performance and availability in one place.</p>
+              </div>
+              <div class="providers-tools">
+                <input type="search" id="providerSearchInput" placeholder="Search provider, city, category..." />
+                <button type="button" class="table-btn table-btn-ghost" id="providersRefreshBtn">Refresh</button>
+              </div>
+            </div>
+            <div class="providers-kpi-grid">
+              <article class="providers-kpi-card">
+                <p>Active Providers</p>
+                <h4>1,286</h4>
+                <span>+36 this week</span>
+              </article>
+              <article class="providers-kpi-card">
+                <p>Pending KYC</p>
+                <h4>74</h4>
+                <span>Needs document review</span>
+              </article>
+              <article class="providers-kpi-card">
+                <p>Top Rated (4.5+)</p>
+                <h4>582</h4>
+                <span>High quality partners</span>
+              </article>
+              <article class="providers-kpi-card">
+                <p>Avg Response Time</p>
+                <h4>11m</h4>
+                <span>-2m vs last month</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel-card providers-grid">
+            <article class="provider-highlight-card">
+              <p>Loading provider queue...</p>
+            </article>
+          </section>
+
+          <section class="panel-card table-panel providers-table-panel">
+            <div class="panel-head">
+              <h3>Provider Directory</h3>
+              <p>Complete list with status and operation controls</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Provider ID</th>
+                    <th>Provider Name</th>
+                    <th>Category</th>
+                    <th>City</th>
+                    <th>KYC</th>
+                    <th>Stage</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="providersTableBody">
+                  <tr>
+                    <td colspan="8">Loading providers...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="services" hidden>
+          <section class="panel-card services-hero">
+            <div class="services-head">
+              <div class="services-head-copy">
+                <span class="services-kicker">Catalog Studio</span>
+                <h3>Service Catalog Control</h3>
+                <p>Manage categories, pricing slabs, SLA and demand trends.</p>
+              </div>
+              <div class="services-tools">
+                <input type="search" id="servicesSearchInput" placeholder="Search service by name/category..." />
+                <button type="button" class="table-btn">+ Add Service</button>
+              </div>
+            </div>
+            <div class="services-chip-row">
+              <button type="button" class="status-pill success services-filter-chip active" data-filter="all">All: 341</button>
+              <button type="button" class="status-pill success services-filter-chip" data-filter="active">Active: 312</button>
+              <button type="button" class="status-pill pending services-filter-chip" data-filter="paused">Paused: 18</button>
+              <button type="button" class="status-pill progress services-filter-chip" data-filter="review">Draft/Review: 11</button>
+            </div>
+            <div class="services-overview-grid">
+              <article class="services-overview-card">
+                <p>Average Ticket Size</p>
+                <h4>&#8377;842</h4>
+                <span>+6.2% month over month</span>
+              </article>
+              <article class="services-overview-card">
+                <p>Top Growth Segment</p>
+                <h4>Home Cleaning</h4>
+                <span>18% demand lift in 30 days</span>
+              </article>
+              <article class="services-overview-card services-overview-card-wide">
+                <div class="services-progress-row">
+                  <span>SLA Compliance</span>
+                  <strong>91%</strong>
+                </div>
+                <div class="services-progress-track"><i style="width: 91%"></i></div>
+                <div class="services-progress-row">
+                  <span>Price Competitiveness</span>
+                  <strong>84%</strong>
+                </div>
+                <div class="services-progress-track"><i style="width: 84%"></i></div>
+              </article>
+            </div>
+          </section>
+          <section class="panel-card services-insight-grid">
+            <article class="service-insight-card">
+              <h4>Top Performing Service</h4>
+              <p>AC Repair</p>
+              <span>12.8k bookings in last 30 days</span>
+            </article>
+            <article class="service-insight-card">
+              <h4>Lowest SLA</h4>
+              <p>Electrician Emergency</p>
+              <span>Avg completion in 48 minutes</span>
+            </article>
+            <article class="service-insight-card">
+              <h4>Under-performing Category</h4>
+              <p>Pest Control</p>
+              <span>Needs pricing and provider expansion</span>
+            </article>
+          </section>
+          <section class="panel-card service-chart-panel">
+            <div class="panel-head">
+              <h3>Service Demand vs Pricing Index</h3>
+              <p>Demand strength and price competitiveness by category</p>
+            </div>
+            <canvas id="servicesTrendChart" aria-label="Service trend chart" role="img"></canvas>
+          </section>
+          <section class="panel-card table-panel">
+            <div class="panel-head">
+              <h3>Services Matrix</h3>
+              <p>Category, base pricing, provider count and status</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Service ID</th>
+                    <th>Service</th>
+                    <th>Category</th>
+                    <th>Base Price</th>
+                    <th>Providers</th>
+                    <th>Demand</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="servicesTableBody">
+                  <tr>
+                    <td>#SRV-1101</td>
+                    <td>AC Repair</td>
+                    <td>Appliance</td>
+                    <td>&#8377;699</td>
+                    <td>142</td>
+                    <td>High</td>
+                    <td><span class="status-pill success">Active</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Edit</button><button class="table-btn" type="button">Pricing</button></td>
+                  </tr>
+                  <tr>
+                    <td>#SRV-1102</td>
+                    <td>Deep Cleaning</td>
+                    <td>Home Care</td>
+                    <td>&#8377;1,199</td>
+                    <td>96</td>
+                    <td>High</td>
+                    <td><span class="status-pill success">Active</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Edit</button><button class="table-btn danger" type="button">Pause</button></td>
+                  </tr>
+                  <tr>
+                    <td>#SRV-1103</td>
+                    <td>Salon at Home</td>
+                    <td>Beauty</td>
+                    <td>&#8377;499</td>
+                    <td>74</td>
+                    <td>Medium</td>
+                    <td><span class="status-pill progress">Review</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Review</button><button class="table-btn" type="button">Publish</button></td>
+                  </tr>
+                  <tr>
+                    <td>#SRV-1104</td>
+                    <td>Pest Control</td>
+                    <td>Home Care</td>
+                    <td>&#8377;899</td>
+                    <td>41</td>
+                    <td>Low</td>
+                    <td><span class="status-pill pending">Paused</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Pricing</button><button class="table-btn" type="button">Activate</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="bookings" hidden>
+          <section class="panel-card bookings-hero">
+            <div class="bookings-head">
+              <div class="bookings-head-copy">
+                <span class="bookings-kicker">Operations Desk</span>
+                <h3>Bookings Operations</h3>
+                <p>Monitor live job pipeline and dispatch health.</p>
+              </div>
+              <div class="bookings-tools">
+                <input type="search" id="bookingsSearchInput" placeholder="Search booking/customer/service..." />
+                <button type="button" class="table-btn">+ New Booking</button>
+              </div>
+            </div>
+            <div class="services-chip-row">
+              <button type="button" class="status-pill pending bookings-filter-chip active" data-filter="all">All 2,430</button>
+              <button type="button" class="status-pill pending bookings-filter-chip" data-filter="pending">Pending 328</button>
+              <button type="button" class="status-pill progress bookings-filter-chip" data-filter="progress">In Progress 142</button>
+              <button type="button" class="status-pill success bookings-filter-chip" data-filter="completed">Completed 1,960</button>
+            </div>
+            <div class="bookings-overview-grid">
+              <article class="bookings-overview-card">
+                <p>Dispatch Success</p>
+                <h4>94%</h4>
+                <span>Auto-assigned within SLA</span>
+              </article>
+              <article class="bookings-overview-card">
+                <p>Reassignments Today</p>
+                <h4>27</h4>
+                <span>Mostly peak-hour collisions</span>
+              </article>
+              <article class="bookings-overview-card bookings-overview-card-wide">
+                <div class="services-progress-row">
+                  <span>Live Job Completion</span>
+                  <strong>86%</strong>
+                </div>
+                <div class="services-progress-track"><i style="width: 86%"></i></div>
+                <div class="services-progress-row">
+                  <span>Customer Confirmation Rate</span>
+                  <strong>93%</strong>
+                </div>
+                <div class="services-progress-track"><i style="width: 93%"></i></div>
+              </article>
+            </div>
+          </section>
+          <section class="panel-card bookings-insight-grid">
+            <article class="booking-insight-card">
+              <h4>On-time Arrival</h4>
+              <p>92%</p>
+              <span>+3.1% compared to last week</span>
+            </article>
+            <article class="booking-insight-card">
+              <h4>Avg Assignment Time</h4>
+              <p>7m 40s</p>
+              <span>Dispatch bottlenecks reduced</span>
+            </article>
+            <article class="booking-insight-card">
+              <h4>At-risk Orders</h4>
+              <p>26</p>
+              <span>Require manual follow-up today</span>
+            </article>
+          </section>
+          <section class="panel-card booking-chart-panel">
+            <div class="panel-head">
+              <h3>Booking Pipeline Trend</h3>
+              <p>Pending, in-progress and completed distribution</p>
+            </div>
+            <canvas id="bookingsPipelineChart" aria-label="Bookings pipeline chart" role="img"></canvas>
+          </section>
+          <section class="panel-card table-panel">
+            <div class="panel-head">
+              <h3>Bookings Queue</h3>
+              <p>Assignment and completion control center</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Assigned Provider</th>
+                    <th>Slot</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsQueueTableBody">
+                  <tr>
+                    <td>#BKG-2201</td>
+                    <td>Ritika Sharma</td>
+                    <td>AC Repair</td>
+                    <td>Spark Electric Works</td>
+                    <td>06 Mar, 2:00 PM</td>
+                    <td><span class="status-pill progress">In Progress</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Track</button><button class="table-btn" type="button">Reassign</button></td>
+                  </tr>
+                  <tr>
+                    <td>#BKG-2202</td>
+                    <td>Abhinav Das</td>
+                    <td>Deep Cleaning</td>
+                    <td>Prime Clean Crew</td>
+                    <td>06 Mar, 5:00 PM</td>
+                    <td><span class="status-pill pending">Pending</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Assign</button><button class="table-btn danger" type="button">Cancel</button></td>
+                  </tr>
+                  <tr>
+                    <td>#BKG-2203</td>
+                    <td>Neha Verma</td>
+                    <td>Salon at Home</td>
+                    <td>GlamGo Experts</td>
+                    <td>06 Mar, 11:00 AM</td>
+                    <td><span class="status-pill success">Completed</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Details</button><button class="table-btn" type="button">Rebook</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="payments" hidden>
+          <section class="panel-card payments-grid">
+            <article class="payments-card">
+              <h4>Today Collection</h4>
+              <p class="payments-value">&#8377;2,84,900</p>
+              <span>+12.4% vs yesterday</span>
+            </article>
+            <article class="payments-card">
+              <h4>Pending Settlements</h4>
+              <p class="payments-value">&#8377;74,600</p>
+              <span>32 provider payouts pending</span>
+            </article>
+            <article class="payments-card">
+              <h4>Refund Requests</h4>
+              <p class="payments-value">18</p>
+              <span>Requires finance approval</span>
+            </article>
+          </section>
+          <section class="panel-card payment-chart-panel">
+            <div class="panel-head">
+              <h3>Revenue and Payout Flow</h3>
+              <p>Collection, payout and refund comparison</p>
+            </div>
+            <canvas id="paymentsFlowChart" aria-label="Payments flow chart" role="img"></canvas>
+          </section>
+          <section class="panel-card table-panel">
+            <div class="panel-head">
+              <h3>Transactions Ledger</h3>
+              <p>Customer payments and payout trail</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Txn ID</th>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Mode</th>
+                    <th>Amount</th>
+                    <th>Payout</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody">
+                  <tr>
+                    <td>#TXN-9011</td>
+                    <td>#BKG-2201</td>
+                    <td>Ritika Sharma</td>
+                    <td>UPI</td>
+                    <td>&#8377;699</td>
+                    <td>&#8377;520</td>
+                    <td><span class="status-pill success">Paid</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Invoice</button></td>
+                  </tr>
+                  <tr>
+                    <td>#TXN-9012</td>
+                    <td>#BKG-2202</td>
+                    <td>Abhinav Das</td>
+                    <td>Card</td>
+                    <td>&#8377;1,199</td>
+                    <td>&#8377;860</td>
+                    <td><span class="status-pill pending">Hold</span></td>
+                    <td class="row-actions"><button class="table-btn" type="button">Release</button><button class="table-btn danger" type="button">Refund</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="reviews" hidden>
+          <section class="panel-card reviews-grid">
+            <article class="review-summary-card">
+              <h4>Average Rating</h4>
+              <p>4.6 / 5</p>
+              <span>Based on 12,480 reviews</span>
+            </article>
+            <article class="review-summary-card">
+              <h4>Critical Reviews</h4>
+              <p>94</p>
+              <span>Need escalation</span>
+            </article>
+            <article class="review-summary-card">
+              <h4>Response Rate</h4>
+              <p>89%</p>
+              <span>Within 24 hours</span>
+            </article>
+          </section>
+          <section class="panel-card review-chart-panel">
+            <div class="panel-head">
+              <h3>Review Sentiment Distribution</h3>
+              <p>1-star to 5-star feedback breakdown</p>
+            </div>
+            <canvas id="reviewsSentimentChart" aria-label="Reviews sentiment chart" role="img"></canvas>
+          </section>
+          <section class="panel-card">
+            <div class="panel-head">
+              <h3>Recent Reviews Feed</h3>
+              <p>Customer feedback with moderation actions</p>
+            </div>
+            <div class="review-feed">
+              <article class="review-item">
+                <div class="review-item-top"><strong>Aarav Singh</strong><span>&#11088; 5.0</span></div>
+                <p>Excellent AC service, technician arrived on time and resolved cooling issue fast.</p>
+                <div class="row-actions"><button class="table-btn" type="button">Highlight</button><button class="table-btn danger" type="button">Flag</button></div>
+              </article>
+              <article class="review-item">
+                <div class="review-item-top"><strong>Neha Verma</strong><span>&#11088; 2.0</span></div>
+                <p>Provider was late by 1 hour. Work quality was decent but communication needs improvement.</p>
+                <div class="row-actions"><button class="table-btn" type="button">Contact</button><button class="table-btn danger" type="button">Escalate</button></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view="settings" hidden>
+          <section class="panel-card settings-grid">
+            <article class="settings-card">
+              <h4>Platform Settings</h4>
+              <div class="settings-row"><span>Auto Assign Providers</span><button class="table-btn settings-toggle-btn is-on" type="button" data-on-label="Enabled" data-off-label="Disabled" aria-pressed="true">Enabled</button></div>
+              <div class="settings-row"><span>Require KYC Before Jobs</span><button class="table-btn settings-toggle-btn is-on" type="button" data-on-label="Enabled" data-off-label="Disabled" aria-pressed="true">Enabled</button></div>
+              <div class="settings-row"><span>Customer OTP Verification</span><button class="table-btn settings-toggle-btn is-on" type="button" data-on-label="Enabled" data-off-label="Disabled" aria-pressed="true">Enabled</button></div>
+            </article>
+            <article class="settings-card">
+              <h4>Notification Rules</h4>
+              <div class="settings-row"><span>Email Alerts</span><button class="table-btn settings-toggle-btn is-on" type="button" data-on-label="On" data-off-label="Off" aria-pressed="true">On</button></div>
+              <div class="settings-row"><span>SMS Alerts</span><button class="table-btn settings-toggle-btn is-on" type="button" data-on-label="On" data-off-label="Off" aria-pressed="true">On</button></div>
+              <div class="settings-row"><span>Push Alerts</span><button class="table-btn settings-toggle-btn is-off danger" type="button" data-on-label="On" data-off-label="Off" aria-pressed="false">Off</button></div>
+            </article>
+            <article class="settings-card">
+              <h4>Security Controls</h4>
+              <div class="settings-row"><span>2FA for Admin</span><button class="table-btn settings-toggle-btn is-on" type="button" data-on-label="Active" data-off-label="Inactive" aria-pressed="true">Active</button></div>
+              <div class="settings-row"><span>Password Rotation</span><button class="table-btn" type="button">90 Days</button></div>
+              <div class="settings-row"><span>Audit Log Retention</span><button class="table-btn" type="button">180 Days</button></div>
+            </article>
+          </section>
+          <section class="panel-card settings-actions-panel">
+            <div class="settings-actions-copy">
+              <h3>Configuration Management</h3>
+              <p>Save configuration snapshots and publish changes safely across the platform.</p>
+            </div>
+            <div class="settings-actions">
+              <button type="button" class="table-btn">Save Draft</button>
+              <button type="button" class="table-btn">Export Config</button>
+              <button type="button" class="table-btn danger">Publish Changes</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

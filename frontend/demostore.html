@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Store | Service Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+</head>
+<body data-page="demostore">
+  <header class="topbar">
+    <div>
+      <h1>Service Hub Demo Store</h1>
+      <p>Quick service packs, add-ons, and starter bundles.</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="customer.html">Customer</a>
+      <a href="service_provider_process.html">Provider</a>
+      <a href="demostore.html">Demo Store</a>
+    </nav>
+  </header>
+
+  <main class="page container">
+    <section class="panel">
+      <div class="section-head">
+        <h2>Quick Service Picks</h2>
+        <p class="section-meta">One click to pre-select service in booking form</p>
+      </div>
+      <div class="quick-service-grid">
+        <article class="quick-service-card">
+          <img src="logo_files/istockphoto-855528872-612x612.jpg" alt="Emergency electrician service" class="store-card-image" />
+          <h3>Emergency Electrician</h3>
+          <p>Fast support for wiring, switches, and power issues.</p>
+          <button type="button">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <img src="logo_files/cleaning-service.jpeg" alt="Deep home cleaning service" class="store-card-image" />
+          <h3>Deep Home Cleaning</h3>
+          <p>Kitchen, bathroom, and full home cleanup specialists.</p>
+          <button type="button">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <img src="logo_files/technician-fixing-air-conditioner-young-male-screwdriver-88091969.webp" alt="AC cooling check service" class="store-card-image" />
+          <h3>AC Cooling Check</h3>
+          <p>Performance check, gas refill, and filter maintenance.</p>
+          <button type="button">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <img src="logo_files/cleaning-service (1).jpeg" alt="Plumbing leak fix service" class="store-card-image" />
+          <h3>Plumbing Leak Fix</h3>
+          <p>Pipe inspection and leak sealing for kitchens and baths.</p>
+          <button type="button">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <img src="logo_files/technician-fixing-air-conditioner-young-male-screwdriver-88091969.webp" alt="Appliance tune-up service" class="store-card-image" />
+          <h3>Appliance Tune-Up</h3>
+          <p>Basic diagnostic and performance tuning for appliances.</p>
+          <button type="button">Use This Service</button>
+        </article>
+        <article class="quick-service-card">
+          <img src="logo_files/istockphoto-855528872-612x612.jpg" alt="Pest control starter service" class="store-card-image" />
+          <h3>Pest Control Starter</h3>
+          <p>Targeted treatment for common household pests.</p>
+          <button type="button">Use This Service</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Featured Starter Bundles</h2>
+        <p class="section-meta">Ideal for new homes and urgent maintenance</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="logo_files/istockphoto-855528872-612x612.jpg" alt="Home safety pack service" class="store-card-image large" />
+          <h3>Home Safety Pack</h3>
+          <p>Electrical inspection, switch replacement, and safety check.</p>
+          <p><strong>₹999</strong></p>
+          <button type="button">Add to Cart</button>
+        </article>
+        <article class="card">
+          <img src="logo_files/cleaning-service.jpeg" alt="Fresh home combo service" class="store-card-image large" />
+          <h3>Fresh Home Combo</h3>
+          <p>Deep cleaning + AC filter wash to refresh your space.</p>
+          <p><strong>₹1,499</strong></p>
+          <button type="button">Add to Cart</button>
+        </article>
+        <article class="card">
+          <img src="logo_files/technician-fixing-air-conditioner-young-male-screwdriver-88091969.webp" alt="Move-in ready service" class="store-card-image large" />
+          <h3>Move-In Ready</h3>
+          <p>Plumbing check, pest control, and basic painting touch-up.</p>
+          <p><strong>₹2,199</strong></p>
+          <button type="button">Add to Cart</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="bookAppointment">
+      <div class="section-head">
+        <h2>Book an Appointment</h2>
+        <p class="section-meta">Pick a service and choose a convenient slot</p>
+      </div>
+      <form class="store-appointment">
+        <label>
+          Full Name
+          <input type="text" name="name" placeholder="Enter your name" required />
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" name="phone" placeholder="Enter phone number" required />
+        </label>
+        <label>
+          Service Type
+          <select name="service" required>
+            <option value="">Select service</option>
+            <option>Emergency Electrician</option>
+            <option>Deep Home Cleaning</option>
+            <option>AC Cooling Check</option>
+            <option>Plumbing Leak Fix</option>
+            <option>Appliance Tune-Up</option>
+            <option>Pest Control Starter</option>
+          </select>
+        </label>
+        <label>
+          Preferred Date
+          <input type="date" name="date" required />
+        </label>
+        <label>
+          Preferred Time
+          <input type="time" name="time" required />
+        </label>
+        <label class="store-appointment-notes">
+          Address / Notes
+          <textarea name="notes" rows="3" placeholder="Enter address or any instructions"></textarea>
+        </label>
+        <button type="submit">Confirm Appointment</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Service Add-ons</h2>
+        <p class="section-meta">Upgrade your service with quick extras</p>
+      </div>
+      <div class="grid-5">
+        <div class="card">Extra Filter Replacement</div>
+        <div class="card">Priority Scheduling</div>
+        <div class="card">Spare Parts Kit</div>
+        <div class="card">Extended Warranty</div>
+        <div class="card">Follow-up Visit</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="customer-footer">
+    <div class="customer-footer-wrap container">
+      <div class="footer-top footer-top-detailed">
+        <div class="footer-brand">
+          <div class="customer-brand">
+            <span class="customer-logo">SH</span>
+            <span class="customer-brand-text">Service Hub</span>
+          </div>
+          <p>Book trusted local services faster with a simple and user-friendly platform.</p>
+          <div class="footer-metrics">
+            <span>4.8/5 Rating</span>
+            <span>15K+ Bookings</span>
+            <span>40+ Local Partners</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="customer.html">Find Service</a>
+            <a href="#bookAppointment">Book Appointment</a>
+            <a href="service_provider_process.html">Become a Provider</a>
+          </div>
+          <p class="footer-mini">Service Areas: Ranchi, Jamshedpur, Bokaro and nearby zones.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <p>Available: 9:00 AM - 8:00 PM</p>
+          <p>Phone: +91 90000 12345</p>
+          <p>Email: support@servicehub.local</p>
+          <form id="footerSubscribeForm" class="footer-subscribe">
+            <input type="email" name="email" placeholder="Enter email for updates" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="footerSubscribeMsg" class="footer-subscribe-msg"></p>
+          <div class="footer-socials">
+            <a href="#" aria-label="WhatsApp">WA</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Why Choose Us</h4>
+          <ul class="footer-points">
+            <li>Verified and trained service professionals.</li>
+            <li>Transparent pricing before confirmation.</li>
+            <li>Fast issue resolution and follow-up support.</li>
+          </ul>
+          <p class="footer-mini">Most requests are assigned within 30 minutes in active slots.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span id="footerYear"></span> Service Hub. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <button type="button" id="backToTop" class="ghost-btn">Back to Top</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

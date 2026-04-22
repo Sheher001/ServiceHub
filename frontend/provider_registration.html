@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Registration | Service Hub</title>
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --panel: #ffffff;
+      --panel-soft: #f5f9ff;
+      --line: #dce7f7;
+      --text: #1d2a4d;
+      --muted: #6f7d99;
+      --blue: #1e63da;
+      --blue-deep: #104aa9;
+      --blue-soft: #dfeaff;
+      --danger: #cf3348;
+      --success: #1f8b54;
+      --shadow: 0 28px 70px rgba(23, 64, 133, 0.14);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 12px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(49, 108, 222, 0.12), transparent 28%),
+        linear-gradient(180deg, #f7fbff 0%, #eef4ff 100%);
+    }
+
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 38px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, #f8fbff 0%, #f3f8ff 100%);
+    }
+
+    .brand-panel {
+      position: relative;
+      padding: 28px 26px 0;
+      background:
+        radial-gradient(circle at 84% 16%, rgba(255, 255, 255, 0.62), transparent 17%),
+        linear-gradient(180deg, #f8fbff 0%, #edf4ff 100%);
+      border-right: 1px solid rgba(208, 223, 244, 0.7);
+      overflow: hidden;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      text-decoration: none;
+    }
+
+    .brand-logo span:last-child {
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-copy {
+      margin-top: 84px;
+    }
+
+    .brand-copy h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-copy .accent {
+      color: var(--blue);
+      display: block;
+    }
+
+    .brand-copy p {
+      margin: 0;
+      max-width: 290px;
+      font-size: 1.25rem;
+      line-height: 1.55;
+      color: #394766;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .feature-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 12px 26px rgba(29, 73, 153, 0.11);
+    }
+
+    .feature-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    .feature-item p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .illustration {
+      position: relative;
+      min-height: 460px;
+      margin-top: 36px;
+      border-radius: 28px 28px 0 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(208, 226, 255, 0.62)),
+        linear-gradient(180deg, #edf4ff 0%, #dbe8ff 100%);
+      overflow: hidden;
+    }
+
+    .cityline,
+    .worker,
+    .van {
+      position: absolute;
+    }
+
+    .cityline {
+      inset: auto 0 0;
+      height: 54%;
+      background:
+        linear-gradient(180deg, rgba(170, 198, 245, 0), rgba(170, 198, 245, 0.18) 38%, rgba(132, 168, 228, 0.42) 100%),
+        linear-gradient(90deg,
+          transparent 0 7%,
+          rgba(173, 197, 235, 0.55) 7% 11%,
+          transparent 11% 19%,
+          rgba(173, 197, 235, 0.42) 19% 26%,
+          transparent 26% 38%,
+          rgba(173, 197, 235, 0.46) 38% 46%,
+          transparent 46% 57%,
+          rgba(173, 197, 235, 0.5) 57% 63%,
+          transparent 63% 71%,
+          rgba(173, 197, 235, 0.4) 71% 77%,
+          transparent 77% 100%);
+      clip-path: polygon(0 100%, 0 45%, 8% 43%, 8% 23%, 15% 23%, 15% 52%, 21% 52%, 21% 34%, 28% 34%, 28% 58%, 38% 58%, 38% 14%, 46% 14%, 46% 62%, 57% 62%, 57% 28%, 64% 28%, 64% 56%, 72% 56%, 72% 36%, 80% 36%, 80% 61%, 88% 61%, 88% 18%, 96% 18%, 96% 100%);
+    }
+
+    .van {
+      right: 26px;
+      bottom: 42px;
+      width: 188px;
+      height: 106px;
+      border-radius: 28px 34px 18px 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #d9e7ff 100%);
+      box-shadow: 0 20px 40px rgba(40, 70, 129, 0.18);
+    }
+
+    .van::before {
+      content: "";
+      position: absolute;
+      inset: 20px 34px auto auto;
+      width: 72px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #95baf5 0%, #eff6ff 100%);
+    }
+
+    .van::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 86px;
+      height: 46px;
+      border-radius: 12px;
+      background: #eef5ff;
+      border: 2px solid rgba(40, 84, 166, 0.08);
+    }
+
+    .wheel,
+    .wheel::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #203462;
+      box-shadow: inset 0 0 0 8px #b8caeb;
+    }
+
+    .wheel {
+      left: 26px;
+    }
+
+    .wheel::after {
+      left: 112px;
+      bottom: 0;
+    }
+
+    .worker {
+      left: 18px;
+      bottom: 0;
+      width: 240px;
+      height: 360px;
+    }
+
+    .worker .head,
+    .worker .body,
+    .worker .arm,
+    .worker .leg,
+    .worker .cap,
+    .worker .toolbag {
+      position: absolute;
+    }
+
+    .worker .head {
+      left: 74px;
+      top: 52px;
+      width: 86px;
+      height: 98px;
+      border-radius: 46% 46% 42% 42%;
+      background: #f7b387;
+      z-index: 4;
+    }
+
+    .worker .cap {
+      left: 62px;
+      top: 24px;
+      width: 108px;
+      height: 58px;
+      border-radius: 50px 50px 22px 22px;
+      background: linear-gradient(180deg, #255bb5 0%, #17428f 100%);
+      z-index: 5;
+    }
+
+    .worker .cap::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      top: 14px;
+      width: 42px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .worker .beard {
+      position: absolute;
+      left: 64px;
+      top: 100px;
+      width: 104px;
+      height: 70px;
+      border-radius: 28px 28px 44px 44px;
+      background: #5f3423;
+      clip-path: polygon(0 0, 100% 0, 90% 90%, 50% 100%, 10% 90%);
+      z-index: 4;
+    }
+
+    .worker .body {
+      left: 52px;
+      top: 148px;
+      width: 126px;
+      height: 138px;
+      border-radius: 24px 24px 18px 18px;
+      background: #f7fbff;
+      z-index: 2;
+    }
+
+    .worker .overall {
+      position: absolute;
+      left: 48px;
+      top: 176px;
+      width: 136px;
+      height: 166px;
+      border-radius: 24px 24px 18px 18px;
+      background: linear-gradient(180deg, #2459b8 0%, #183f8c 100%);
+      z-index: 3;
+    }
+
+    .worker .overall::before,
+    .worker .overall::after {
+      content: "";
+      position: absolute;
+      top: -46px;
+      width: 18px;
+      height: 88px;
+      border-radius: 18px;
+      background: #1f50a8;
+    }
+
+    .worker .overall::before {
+      left: 22px;
+      transform: rotate(-18deg);
+    }
+
+    .worker .overall::after {
+      right: 22px;
+      transform: rotate(18deg);
+    }
+
+    .worker .pocket {
+      position: absolute;
+      left: 38px;
+      top: 34px;
+      width: 56px;
+      height: 60px;
+      border-radius: 10px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      background: rgba(11, 29, 74, 0.16);
+    }
+
+    .worker .arm {
+      top: 182px;
+      width: 36px;
+      height: 106px;
+      border-radius: 28px;
+      background: #f7b387;
+      z-index: 1;
+    }
+
+    .worker .arm.left {
+      left: 34px;
+      transform: rotate(24deg);
+    }
+
+    .worker .arm.right {
+      left: 162px;
+      transform: rotate(-16deg);
+    }
+
+    .worker .leg {
+      top: 312px;
+      width: 48px;
+      height: 96px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(180deg, #1d4da5 0%, #133980 100%);
+    }
+
+    .worker .leg.left {
+      left: 68px;
+    }
+
+    .worker .leg.right {
+      left: 122px;
+    }
+
+    .worker .toolbag {
+      left: 16px;
+      top: 282px;
+      width: 42px;
+      height: 82px;
+      border-radius: 12px;
+      background: #182c58;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+      z-index: 5;
+    }
+
+    .worker .toolbag::before,
+    .worker .toolbag::after {
+      content: "";
+      position: absolute;
+      bottom: 12px;
+      width: 7px;
+      border-radius: 4px;
+      background: #f5a847;
+    }
+
+    .worker .toolbag::before {
+      left: 10px;
+      height: 26px;
+    }
+
+    .worker .toolbag::after {
+      left: 22px;
+      height: 36px;
+    }
+
+    .worker .smile,
+    .worker .eye {
+      position: absolute;
+      z-index: 6;
+    }
+
+    .worker .eye {
+      top: 104px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #122347;
+    }
+
+    .worker .eye.left {
+      left: 98px;
+    }
+
+    .worker .eye.right {
+      left: 128px;
+    }
+
+    .worker .smile {
+      left: 106px;
+      top: 128px;
+      width: 34px;
+      height: 14px;
+      border-bottom: 4px solid #d86d52;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .form-panel {
+      padding: 34px 34px 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    }
+
+    .form-card {
+      background: var(--panel);
+      border: 1px solid rgba(216, 226, 242, 0.75);
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: 0 20px 40px rgba(20, 56, 117, 0.08);
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .panel-top a {
+      color: #53627f;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .panel-top a:hover {
+      color: var(--blue);
+    }
+
+    .form-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .form-card > p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .field,
+    .field-wide {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .field label,
+    .field-wide label {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .field label span,
+    .field-wide label span {
+      color: var(--danger);
+    }
+
+    .input-shell,
+    .upload-shell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 0 16px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .upload-shell {
+      min-height: 82px;
+      align-items: flex-start;
+      padding: 16px;
+      cursor: pointer;
+      border-style: dashed;
+      background: linear-gradient(180deg, #fbfdff 0%, #f6faff 100%);
+    }
+
+    .input-shell:focus-within,
+    .upload-shell:hover {
+      border-color: #3c84f3;
+      box-shadow: 0 0 0 4px rgba(60, 132, 243, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      color: #8c9bbc;
+      flex: 0 0 auto;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+    }
+
+    .input-shell input,
+    .input-shell select,
+    .input-shell textarea {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 18px 0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .textarea-shell {
+      align-items: flex-start;
+      padding-top: 12px;
+    }
+
+    .helper {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toggle-password {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      color: #8c9bbc;
+      cursor: pointer;
+    }
+
+    .upload-shell input[type="file"] {
+      display: none;
+    }
+
+    .upload-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .upload-copy span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .consent {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 20px;
+      font-size: 0.98rem;
+      color: #45536f;
+    }
+
+    .consent input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+    }
+
+    .consent a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .consent a:hover {
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 18px;
+      padding: 18px 22px;
+      color: #fff;
+      background: linear-gradient(180deg, #236de6 0%, #1357cb 100%);
+      box-shadow: 0 18px 30px rgba(29, 99, 216, 0.22);
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 34px rgba(29, 99, 216, 0.26);
+    }
+
+    .submit-btn:disabled {
+      cursor: progress;
+      opacity: 0.72;
+      transform: none;
+    }
+
+    .form-message {
+      min-height: 26px;
+      margin: 14px 0 0;
+      font-weight: 700;
+    }
+
+    .login-row {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .login-row a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .login-row a:hover {
+      text-decoration: underline;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+      padding: 20px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%);
+      border: 1px solid rgba(216, 226, 242, 0.75);
+      border-radius: 24px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .benefit-icon {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eaf2ff;
+      color: var(--blue);
+    }
+
+    .benefit h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 1180px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-panel {
+        border-right: 0;
+        border-bottom: 1px solid rgba(208, 223, 244, 0.7);
+      }
+
+      .brand-copy {
+        margin-top: 38px;
+      }
+
+      .illustration {
+        min-height: 340px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 8px;
+      }
+
+      .page-shell {
+        border-radius: 26px;
+      }
+
+      .form-panel,
+      .brand-panel {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .form-card {
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
+
+      .form-grid,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-top {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand-copy h1,
+      .form-card h2 {
+        font-size: 1.9rem;
+      }
+
+      .brand-copy p {
+        font-size: 1rem;
+      }
+
+      .feature-item {
+        grid-template-columns: 54px 1fr;
+      }
+
+      .feature-icon {
+        width: 54px;
+        height: 54px;
+      }
+
+      .illustration {
+        min-height: 300px;
+      }
+
+      .worker {
+        transform: scale(0.84);
+        transform-origin: left bottom;
+      }
+
+      .van {
+        width: 148px;
+        height: 86px;
+        right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-layout">
+      <aside class="brand-panel">
+        <a class="brand-logo" href="customer.html" aria-label="Service Hub home">
+          <span>🛠</span>
+          <span>Service Hub</span>
+        </a>
+
+        <div class="brand-copy">
+          <h1>
+            Join as a
+            <span class="accent">Service Provider</span>
+          </h1>
+          <p>Create your account and start offering your services to thousands of customers.</p>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon" fill="none">
+                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"></circle>
+                <path d="M4.5 19C5.8 16.1 8.7 14.5 12 14.5C15.3 14.5 18.2 16.1 19.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Create Your Profile</h3>
+              <p>Add your business details and service information.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon" fill="none">
+                <path d="M12 3L19 6V11.2C19 15.8 16.1 19.9 12 21C7.9 19.9 5 15.8 5 11.2V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M9.2 11.8L11.1 13.7L14.9 9.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Get Verified</h3>
+              <p>Our team will verify your information for security.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon" fill="none">
+                <rect x="4" y="6" width="16" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"></rect>
+                <path d="M8 6V4.5M16 6V4.5M4 10.5H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Start Getting Jobs</h3>
+              <p>Receive booking requests and grow your business.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="illustration" aria-hidden="true">
+          <div class="cityline"></div>
+          <div class="worker">
+            <div class="cap"></div>
+            <div class="head"></div>
+            <div class="beard"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="smile"></div>
+            <div class="body"></div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="overall">
+              <div class="pocket"></div>
+            </div>
+            <div class="leg left"></div>
+            <div class="leg right"></div>
+            <div class="toolbag"></div>
+          </div>
+          <div class="van">
+            <div class="wheel"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="form-panel">
+        <div class="form-card">
+          <div class="panel-top">
+            <a href="serviceprovider.html">&larr; Back to Provider Login</a>
+            <a href="customer.html">Customer Home</a>
+          </div>
+
+          <h2>Service Provider Registration</h2>
+          <p>Fill in the details below to create your account.</p>
+
+          <form id="providerRegistrationForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Full Name <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"></circle>
+                    <path d="M4.5 19C5.8 16.1 8.7 14.5 12 14.5C15.3 14.5 18.2 16.1 19.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="phoneNumber">Phone Number <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <path d="M6.8 4.6C7.2 4.2 7.8 4 8.4 4H10.4C11.1 4 11.7 4.5 11.9 5.2L12.6 8.1C12.8 8.8 12.5 9.6 11.9 10L10.6 11C11.6 13.1 13.3 14.8 15.4 15.8L16.4 14.5C16.8 13.9 17.6 13.6 18.3 13.8L21.2 14.5C21.9 14.7 22.4 15.3 22.4 16V18C22.4 18.6 22.2 19.2 21.8 19.6C21.3 20.1 20.6 20.4 19.9 20.4C11.4 20.4 4.6 13.6 4.6 5.1C4.6 4.4 4.9 3.7 5.4 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <input id="phoneNumber" name="phoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter your phone number" required />
+                </div>
+              </div>
+
+              <div class="field field-wide">
+                <label for="emailAddress">Email Address <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2.2" stroke="currentColor" stroke-width="1.8"></rect>
+                    <path d="M5.5 8L12 12.5L18.5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <input id="emailAddress" name="emailAddress" type="email" placeholder="Enter your email address" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="password">Password <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                    <path d="M8 11V8.5C8 6.6 9.6 5 11.5 5C13.4 5 15 6.6 15 8.5V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <input id="password" name="password" type="password" placeholder="Create a password" required />
+                  <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+                    <svg viewBox="0 0 24 24" class="icon" fill="none">
+                      <path d="M2.5 12C4.5 8.6 7.9 6.5 12 6.5C16.1 6.5 19.5 8.6 21.5 12C19.5 15.4 16.1 17.5 12 17.5C7.9 17.5 4.5 15.4 2.5 12Z" stroke="currentColor" stroke-width="1.8"></path>
+                      <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"></circle>
+                    </svg>
+                  </button>
+                </div>
+                <p class="helper">Password must be at least 6 characters.</p>
+              </div>
+
+              <div class="field">
+                <label for="confirmPassword">Confirm Password <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                    <path d="M8 11V8.5C8 6.6 9.6 5 11.5 5C13.4 5 15 6.6 15 8.5V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm your password" required />
+                  <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password">
+                    <svg viewBox="0 0 24 24" class="icon" fill="none">
+                      <path d="M2.5 12C4.5 8.6 7.9 6.5 12 6.5C16.1 6.5 19.5 8.6 21.5 12C19.5 15.4 16.1 17.5 12 17.5C7.9 17.5 4.5 15.4 2.5 12Z" stroke="currentColor" stroke-width="1.8"></path>
+                      <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field field-wide">
+                <label for="serviceCategory">Service Category <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <rect x="4" y="4" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.8"></rect>
+                    <rect x="14" y="4" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.8"></rect>
+                    <rect x="4" y="14" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.8"></rect>
+                    <rect x="14" y="14" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.8"></rect>
+                  </svg>
+                  <select id="serviceCategory" name="serviceCategory" required>
+                    <option value="">Select your service category</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="businessName">Business Name <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <path d="M4.5 20H19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    <path d="M6 20V8.5H18V20" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                    <path d="M8.5 8.5V5H15.5V8.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                    <path d="M9 12H11M13 12H15M9 15.5H11M13 15.5H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <input id="businessName" name="businessName" type="text" placeholder="Enter your business name" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="experienceYears">Experience (Years) <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"></circle>
+                    <path d="M12 9V12L14 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <input id="experienceYears" name="experienceYears" type="number" min="0" placeholder="e.g. 3" required />
+                </div>
+              </div>
+
+              <div class="field field-wide">
+                <label for="address">Address <span>*</span></label>
+                <div class="input-shell">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <path d="M12 21C16.5 16 18.7 12.7 18.7 9.4C18.7 5.8 15.8 3 12 3C8.2 3 5.3 5.8 5.3 9.4C5.3 12.7 7.5 16 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                    <circle cx="12" cy="9.3" r="2.3" stroke="currentColor" stroke-width="1.8"></circle>
+                  </svg>
+                  <input id="address" name="address" type="text" placeholder="Enter your full address" required />
+                </div>
+              </div>
+
+              <div class="field field-wide">
+                <label for="profilePhoto">Upload Profile Photo <span>*</span></label>
+                <label class="upload-shell" for="profilePhoto">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <path d="M12 16V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    <path d="M8.5 10.5L12 7L15.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M7 18.5H6.5C4.6 18.5 3 16.9 3 15C3 13.2 4.3 11.7 6 11.5C6.5 8.6 8.9 6.5 12 6.5C15.1 6.5 17.5 8.6 18 11.5C19.7 11.7 21 13.2 21 15C21 16.9 19.4 18.5 17.5 18.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <div class="upload-copy">
+                    <strong id="profilePhotoName">Click to upload profile photo</strong>
+                    <span>JPG, PNG, WEBP (Max. 2MB)</span>
+                  </div>
+                  <input id="profilePhoto" name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" required />
+                </label>
+              </div>
+
+              <div class="field field-wide">
+                <label for="documents">Upload Documents (ID Proof / Business Proof) <span>*</span></label>
+                <label class="upload-shell" for="documents">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none">
+                    <path d="M12 16V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    <path d="M8.5 10.5L12 7L15.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M7 18.5H6.5C4.6 18.5 3 16.9 3 15C3 13.2 4.3 11.7 6 11.5C6.5 8.6 8.9 6.5 12 6.5C15.1 6.5 17.5 8.6 18 11.5C19.7 11.7 21 13.2 21 15C21 16.9 19.4 18.5 17.5 18.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <div class="upload-copy">
+                    <strong id="documentsName">Click to upload documents</strong>
+                    <span>JPG, PNG, PDF (Max. 5MB each)</span>
+                  </div>
+                  <input id="documents" name="documents" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple required />
+                </label>
+              </div>
+            </div>
+
+            <label class="consent">
+              <input id="termsAccepted" name="termsAccepted" type="checkbox" required />
+              <span>I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.</span>
+            </label>
+
+            <button id="submitBtn" class="submit-btn" type="submit">Create Account</button>
+            <p id="formMessage" class="form-message"></p>
+          </form>
+
+          <p class="login-row">Already have an account? <a href="serviceprovider.html">Login here</a></p>
+        </div>
+
+        <section class="benefits" aria-label="benefits">
+          <article class="benefit">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon" fill="none">
+                <path d="M12 3L19 6V11.2C19 15.8 16.1 19.9 12 21C7.9 19.9 5 15.8 5 11.2V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M9.2 11.8L11.1 13.7L14.9 9.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Secure &amp; Verified</h3>
+              <p>Your information is safe with us.</p>
+            </div>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon" fill="none">
+                <path d="M5 12C5 8.1 8.1 5 12 5C15.9 5 19 8.1 19 12V16C19 17.1 18.1 18 17 18H16V11.8C16 11.1 15.4 10.5 14.7 10.5H14.3C13.6 10.5 13 11.1 13 11.8V18H11V11.8C11 11.1 10.4 10.5 9.7 10.5H9.3C8.6 10.5 8 11.1 8 11.8V18H7C5.9 18 5 17.1 5 16V12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M12 5V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>24/7 Support</h3>
+              <p>We&apos;re here to help you anytime.</p>
+            </div>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon" fill="none">
+                <path d="M5 18L11 12L14.5 15.5L20 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M17 10H20V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M5 6V18H18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Grow Your Business</h3>
+              <p>Reach more customers and increase earnings.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+  <script>
+    const form = document.getElementById("providerRegistrationForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formMessage = document.getElementById("formMessage");
+    const phoneInput = document.getElementById("phoneNumber");
+    const categorySelect = document.getElementById("serviceCategory");
+    const profilePhotoInput = document.getElementById("profilePhoto");
+    const documentsInput = document.getElementById("documents");
+    const profilePhotoName = document.getElementById("profilePhotoName");
+    const documentsName = document.getElementById("documentsName");
+
+    if (typeof fillCategoryOptions === "function") {
+      fillCategoryOptions("serviceCategory");
+    }
+
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/[^\d]/g, "").slice(0, 10);
+    });
+
+    document.querySelectorAll(".toggle-password").forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.target);
+        const isPassword = target.type === "password";
+        target.type = isPassword ? "text" : "password";
+        button.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+      });
+    });
+
+    profilePhotoInput.addEventListener("change", () => {
+      const file = profilePhotoInput.files[0];
+      profilePhotoName.textContent = file ? file.name : "Click to upload profile photo";
+    });
+
+    documentsInput.addEventListener("change", () => {
+      const files = Array.from(documentsInput.files || []);
+      documentsName.textContent = files.length
+        ? files.map((file) => file.name).join(", ")
+        : "Click to upload documents";
+    });
+
+    function setMessage(text, color) {
+      formMessage.textContent = text;
+      formMessage.style.color = color;
+    }
+
+    function validateFiles() {
+      const profileFile = profilePhotoInput.files[0];
+      const documentFiles = Array.from(documentsInput.files || []);
+
+      if (!profileFile) {
+        setMessage("Please upload a profile photo.", "#cf3348");
+        return false;
+      }
+
+      if (profileFile.size > 2 * 1024 * 1024) {
+        setMessage("Profile photo must be 2MB or smaller.", "#cf3348");
+        return false;
+      }
+
+      if (!documentFiles.length) {
+        setMessage("Please upload at least one document.", "#cf3348");
+        return false;
+      }
+
+      const invalidDocument = documentFiles.find((file) => file.size > 5 * 1024 * 1024);
+      if (invalidDocument) {
+        setMessage("Each document must be 5MB or smaller.", "#cf3348");
+        return false;
+      }
+
+      return true;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setMessage("", "#1f8b54");
+
+      const formData = new FormData(form);
+      const fullName = formData.get("fullName").toString().trim();
+      const phoneNumber = formData.get("phoneNumber").toString().trim();
+      const emailAddress = formData.get("emailAddress").toString().trim().toLowerCase();
+      const password = formData.get("password").toString();
+      const confirmPassword = formData.get("confirmPassword").toString();
+      const serviceCategory = formData.get("serviceCategory").toString().trim();
+      const businessName = formData.get("businessName").toString().trim();
+      const experienceYears = formData.get("experienceYears").toString().trim();
+      const address = formData.get("address").toString().trim();
+      const documentNames = Array.from(documentsInput.files || []).map((file) => file.name);
+      const profilePhoto = profilePhotoInput.files[0];
+
+      if (!fullName || !phoneNumber || !emailAddress || !password || !serviceCategory || !businessName || !address) {
+        setMessage("Please fill all required fields.", "#cf3348");
+        return;
+      }
+
+      if (phoneNumber.length !== 10) {
+        setMessage("Phone number must be exactly 10 digits.", "#cf3348");
+        phoneInput.focus();
+        return;
+      }
+
+      if (password.length < 6) {
+        setMessage("Password must be at least 6 characters.", "#cf3348");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        setMessage("Password and confirm password do not match.", "#cf3348");
+        return;
+      }
+
+      if (!validateFiles()) {
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating Account...";
+
+      try {
+        const response = await fetchServiceJson("/api/auth/provider/register", {
+          method: "POST",
+          body: {
+            full_name: fullName,
+            email: emailAddress,
+            phone: phoneNumber,
+            password,
+            category: serviceCategory,
+            business_name: businessName,
+            experience_years: experienceYears,
+            address,
+            profile_photo_name: profilePhoto?.name || "",
+            document_names: documentNames
+          }
+        });
+
+        localStorage.setItem("serviceHubProviderLastRegistration", JSON.stringify(response.provider || {}));
+        setMessage("Account created successfully. Redirecting to login page...", "#1f8b54");
+        form.reset();
+        profilePhotoName.textContent = "Click to upload profile photo";
+        documentsName.textContent = "Click to upload documents";
+
+        setTimeout(() => {
+          window.location.href = "serviceprovider.html?registered=1";
+        }, 1200);
+      } catch (error) {
+        let message = error?.message || "Registration failed. Please try again.";
+        try {
+          const parsed = JSON.parse(message);
+          message = parsed.message || message;
+        } catch {
+          message = message.replace(/^Error:\s*/, "");
+        }
+        setMessage(message, "#cf3348");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>

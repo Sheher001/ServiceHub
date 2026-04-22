@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Provider Login | Service Hub</title>
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --panel: #ffffff;
+      --primary: #1550b4;
+      --primary-deep: #0d3f97;
+      --primary-soft: #d8e7ff;
+      --ink: #1a2747;
+      --muted: #7182a8;
+      --border: #d9e3f2;
+      --shadow: 0 30px 60px rgba(18, 55, 115, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at top left, rgba(74, 132, 255, 0.18), transparent 30%),
+        linear-gradient(180deg, #f7fbff 0%, #edf4ff 100%);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .page-shell {
+      width: min(1120px, 100%);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      padding: 10px;
+    }
+
+    .login-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      min-height: 640px;
+      background: #f7faff;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .promo-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 28px 18px;
+      background:
+        radial-gradient(circle at 78% 5%, rgba(255, 255, 255, 0.13) 0, rgba(255, 255, 255, 0.13) 18%, transparent 18.5%),
+        linear-gradient(180deg, #174997 0%, #0d3f8f 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .promo-panel::before,
+    .promo-panel::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .promo-panel::before {
+      width: 260px;
+      height: 260px;
+      top: -100px;
+      right: -70px;
+    }
+
+    .promo-panel::after {
+      width: 180px;
+      height: 180px;
+      left: -60px;
+      bottom: 180px;
+    }
+
+    .promo-top,
+    .promo-illustration {
+      position: relative;
+      z-index: 1;
+    }
+
+    .portal-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(63, 121, 230, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .promo-top h1 {
+      margin: 22px 0 10px;
+      max-width: 260px;
+      font-size: clamp(2rem, 3vw, 2.95rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    }
+
+    .title-accent {
+      width: 76px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3d8cff, #7cb4ff);
+      margin-bottom: 24px;
+    }
+
+    .promo-top p {
+      max-width: 300px;
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .icon-ring {
+      position: absolute;
+      inset: 24px 14px auto;
+      height: 285px;
+      pointer-events: none;
+    }
+
+    .service-bubble {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e4efff 65%, #bfd5ff 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 26px rgba(6, 26, 77, 0.18);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border: 6px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .service-bubble.one { top: 32px; left: 24px; }
+    .service-bubble.two { top: 0; left: 162px; }
+    .service-bubble.three { top: 54px; right: 24px; }
+    .service-bubble.four { top: 168px; left: 8px; }
+    .service-bubble.five { top: 164px; right: 10px; }
+
+    .ring-line {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 36px;
+      bottom: 30px;
+      border: 2px dashed rgba(150, 191, 255, 0.26);
+      border-radius: 50%;
+    }
+
+    .provider-scene {
+      position: relative;
+      min-height: 360px;
+      margin-top: 12px;
+      padding-top: 34px;
+      overflow: hidden;
+    }
+
+    .van {
+      position: absolute;
+      right: 10px;
+      bottom: 16px;
+      width: 210px;
+      height: 116px;
+      border-radius: 28px 40px 28px 24px;
+      background: linear-gradient(180deg, #edf4ff 0%, #d4e4ff 100%);
+      box-shadow: 0 25px 45px rgba(3, 19, 58, 0.18);
+    }
+
+    .van::before {
+      content: "";
+      position: absolute;
+      right: 28px;
+      top: 20px;
+      width: 92px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #a9c6fb, #f8fbff);
+    }
+
+    .van::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 22px;
+      width: 118px;
+      height: 72px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 0 2px rgba(24, 80, 180, 0.08);
+    }
+
+    .wheel,
+    .wheel::before {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #243b6f;
+      bottom: -18px;
+      box-shadow: inset 0 0 0 9px #bfcceb;
+      content: "";
+    }
+
+    .wheel {
+      left: 34px;
+    }
+
+    .wheel::before {
+      left: 146px;
+      bottom: 0;
+    }
+
+    .provider-figure {
+      position: absolute;
+      left: 16px;
+      bottom: 0;
+      width: 310px;
+      height: 410px;
+      transform: scale(0.78);
+      transform-origin: left bottom;
+    }
+
+    .head {
+      position: absolute;
+      left: 82px;
+      top: 60px;
+      width: 110px;
+      height: 118px;
+      border-radius: 46% 46% 48% 48%;
+      background: #f6b183;
+      z-index: 4;
+      box-shadow: inset 0 -8px 0 rgba(221, 128, 74, 0.18);
+    }
+
+    .cap {
+      position: absolute;
+      left: 73px;
+      top: 30px;
+      width: 136px;
+      height: 74px;
+      border-radius: 55px 55px 26px 26px;
+      background: linear-gradient(180deg, #2357b0 0%, #173f8d 100%);
+      z-index: 5;
+    }
+
+    .cap::after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 18px;
+      left: 34px;
+      top: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .beard {
+      position: absolute;
+      left: 74px;
+      top: 112px;
+      width: 126px;
+      height: 78px;
+      border-radius: 36px 36px 60px 60px;
+      background: #5b2c1d;
+      z-index: 4;
+      clip-path: polygon(0 0, 100% 0, 88% 92%, 50% 100%, 12% 90%);
+    }
+
+    .eye {
+      position: absolute;
+      top: 112px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #17213d;
+      z-index: 6;
+    }
+
+    .eye.left { left: 112px; }
+    .eye.right { left: 150px; }
+
+    .smile {
+      position: absolute;
+      left: 122px;
+      top: 146px;
+      width: 42px;
+      height: 18px;
+      border-bottom: 4px solid #d96955;
+      border-radius: 0 0 30px 30px;
+      z-index: 6;
+    }
+
+    .torso {
+      position: absolute;
+      left: 54px;
+      top: 168px;
+      width: 176px;
+      height: 152px;
+      border-radius: 28px 28px 22px 22px;
+      background: #f5f8ff;
+      z-index: 2;
+    }
+
+    .overall {
+      position: absolute;
+      left: 55px;
+      top: 204px;
+      width: 172px;
+      height: 192px;
+      border-radius: 28px 28px 22px 22px;
+      background: linear-gradient(180deg, #2457b1 0%, #173b88 100%);
+      z-index: 3;
+    }
+
+    .overall::before,
+    .overall::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 104px;
+      background: #19489b;
+      top: -54px;
+      border-radius: 20px;
+    }
+
+    .overall::before { left: 24px; transform: rotate(-18deg); }
+    .overall::after { right: 24px; transform: rotate(18deg); }
+
+    .pocket {
+      position: absolute;
+      left: 51px;
+      top: 44px;
+      width: 70px;
+      height: 76px;
+      border-radius: 12px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      background: rgba(8, 28, 74, 0.16);
+    }
+
+    .arm {
+      position: absolute;
+      top: 196px;
+      width: 44px;
+      height: 122px;
+      border-radius: 30px;
+      background: #f6b183;
+      z-index: 1;
+    }
+
+    .arm.left {
+      left: 36px;
+      transform: rotate(26deg);
+      transform-origin: top center;
+    }
+
+    .arm.right {
+      left: 206px;
+      width: 50px;
+      height: 136px;
+      transform: rotate(-18deg);
+      transform-origin: top center;
+    }
+
+    .thumb {
+      position: absolute;
+      left: 8px;
+      top: 246px;
+      width: 26px;
+      height: 46px;
+      border-radius: 24px;
+      background: #f6b183;
+      transform: rotate(-26deg);
+      z-index: 3;
+    }
+
+    .tablet {
+      position: absolute;
+      left: 193px;
+      top: 264px;
+      width: 76px;
+      height: 112px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #203661, #0d1d3f);
+      transform: rotate(14deg);
+      z-index: 4;
+      box-shadow: 0 16px 30px rgba(3, 20, 58, 0.22);
+    }
+
+    .leg {
+      position: absolute;
+      top: 350px;
+      width: 62px;
+      height: 120px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(180deg, #1d4da5, #15377f);
+      z-index: 1;
+    }
+
+    .leg.left { left: 76px; }
+    .leg.right { left: 146px; }
+
+    .tool-belt {
+      position: absolute;
+      left: 26px;
+      top: 328px;
+      width: 52px;
+      height: 96px;
+      border-radius: 12px;
+      background: #13274f;
+      z-index: 4;
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .tool-belt::before,
+    .tool-belt::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      border-radius: 5px;
+      background: #f3a03f;
+      bottom: 14px;
+    }
+
+    .tool-belt::before {
+      left: 12px;
+      height: 34px;
+    }
+
+    .tool-belt::after {
+      left: 28px;
+      height: 46px;
+    }
+
+    .form-panel {
+      background: linear-gradient(180deg, #fdfefe 0%, #fbfdff 100%);
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-card {
+      width: min(100%, 540px);
+      background: var(--panel);
+      border-radius: 30px;
+      padding: 28px 30px 26px;
+      box-shadow: 0 18px 35px rgba(18, 55, 115, 0.08);
+      border: 1px solid rgba(219, 229, 243, 0.9);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .secure-badge {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #2260c7;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .secure-badge svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .form-card h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+      line-height: 1.12;
+      font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+      color: #14254b;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1d2d54;
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .input-shell:focus-within {
+      border-color: #3f83f4;
+      box-shadow: 0 0 0 4px rgba(63, 131, 244, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .input-icon,
+    .input-action {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      color: #8897b7;
+      flex: 0 0 50px;
+    }
+
+    .input-shell input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      padding: 17px 4px;
+      color: var(--ink);
+      font-size: 0.98rem;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .input-shell input::placeholder {
+      color: #a1adc5;
+    }
+
+    .toggle-password {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      color: inherit;
+    }
+
+    .utility-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 4px 0 18px;
+    }
+
+    .utility-row a,
+    .register-row a {
+      color: #1d67d6;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .utility-row a:hover,
+    .register-row a:hover {
+      text-decoration: underline;
+    }
+
+    .primary-btn,
+    .ghost-btn {
+      width: 100%;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .primary-btn {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(180deg, #1f6be3 0%, #155ad1 100%);
+      box-shadow: 0 16px 28px rgba(31, 107, 227, 0.22);
+    }
+
+    .primary-btn:hover,
+    .ghost-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0;
+      color: #8999b9;
+      font-size: 1rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #dde5f2;
+    }
+
+    .ghost-btn {
+      border: 1.6px solid #2b74df;
+      color: #1a62cf;
+      background: #fff;
+    }
+
+    .register-row {
+      margin: 22px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .register-row strong {
+      color: var(--ink);
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #4e5f86;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .mini-link:hover {
+      color: #1d67d6;
+    }
+
+    @media (max-width: 1040px) {
+      .login-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .promo-panel {
+        min-height: 520px;
+      }
+    }
+
+    @media (max-width: 1366px) and (min-width: 1041px) {
+      body {
+        padding: 12px;
+      }
+
+      .page-shell {
+        width: min(1040px, 100%);
+      }
+
+      .login-layout {
+        min-height: 590px;
+      }
+
+      .promo-panel,
+      .form-panel {
+        padding-top: 22px;
+        padding-bottom: 16px;
+      }
+
+      .provider-scene {
+        min-height: 320px;
+      }
+
+      .provider-figure {
+        transform: scale(0.7);
+      }
+
+      .form-card h2 {
+        font-size: clamp(1.7rem, 2.2vw, 2.2rem);
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 14px;
+      }
+
+      .page-shell {
+        padding: 10px;
+        border-radius: 24px;
+      }
+
+      .promo-panel,
+      .form-panel {
+        padding: 22px 16px;
+      }
+
+      .form-card {
+        padding: 24px 16px 22px;
+        border-radius: 24px;
+      }
+
+      .provider-scene {
+        min-height: 300px;
+      }
+
+      .provider-figure {
+        transform: scale(0.62);
+        transform-origin: left bottom;
+      }
+
+      .van {
+        width: 160px;
+        height: 96px;
+      }
+
+      .service-bubble {
+        width: 68px;
+        height: 68px;
+        font-size: 26px;
+      }
+
+      .top-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="login-layout">
+      <section class="promo-panel">
+        <div class="promo-top">
+          <div class="portal-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none">
+              <circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.7"></circle>
+              <path d="M5.2 19C6.5 15.9 9 14.2 12 14.2C15 14.2 17.5 15.9 18.8 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              <path d="M18.4 8.8L21 6.2L20 5.2L17.4 7.8L16.1 7.4L15.7 8.7L17 9.1L17.4 10.4L18.7 10L18.4 8.8Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <h1>Service Provider Portal</h1>
+          <div class="title-accent"></div>
+          <p>Login to manage your services, bookings and profile with one clean professional dashboard.</p>
+        </div>
+
+        <div class="promo-illustration">
+          <div class="provider-scene">
+            <div class="icon-ring" aria-hidden="true">
+              <div class="ring-line"></div>
+              <div class="service-bubble one">TAP</div>
+              <div class="service-bubble two">ELEC</div>
+              <div class="service-bubble three">TOOLS</div>
+              <div class="service-bubble four">FIX</div>
+              <div class="service-bubble five">CARE</div>
+            </div>
+
+            <div class="provider-figure" aria-hidden="true">
+              <div class="cap"></div>
+              <div class="head"></div>
+              <div class="beard"></div>
+              <div class="eye left"></div>
+              <div class="eye right"></div>
+              <div class="smile"></div>
+              <div class="torso"></div>
+              <div class="arm left"></div>
+              <div class="thumb"></div>
+              <div class="arm right"></div>
+              <div class="overall">
+                <div class="pocket"></div>
+              </div>
+              <div class="tablet"></div>
+              <div class="leg left"></div>
+              <div class="leg right"></div>
+              <div class="tool-belt"></div>
+            </div>
+
+            <div class="van" aria-hidden="true">
+              <div class="wheel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <div class="form-card">
+          <div class="top-actions">
+            <a class="mini-link" href="customer.html">&larr; Back to Customer</a>
+            <a class="mini-link" href="provider_registration.html">Open Registration</a>
+          </div>
+
+          <div class="card-top">
+            <span class="secure-badge">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L19 6V11.2C19 15.8 16.1 19.9 12 21C7.9 19.9 5 15.8 5 11.2V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9.2 11.9L11.1 13.8L14.9 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Secure Login
+            </span>
+          </div>
+
+          <h2>Service Provider Login</h2>
+          <p class="subtitle">Welcome back! Please login to your account.</p>
+
+          <form>
+            <div class="input-group">
+              <label for="providerIdentity">Email or Phone Number</label>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"></circle>
+                    <path d="M4.5 19C5.9 16.1 8.7 14.5 12 14.5C15.3 14.5 18.1 16.1 19.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <input id="providerIdentity" type="text" placeholder="Enter email or phone number" />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="providerPassword">Password</label>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                    <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                    <path d="M8 11V8.4C8 6.52 9.57 5 11.5 5C13.43 5 15 6.52 15 8.4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <input id="providerPassword" type="password" placeholder="Enter your password" />
+                <span class="input-action">
+                  <button class="toggle-password" type="button" aria-label="Show password" id="togglePassword">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                      <path d="M2.5 12C4.5 8.6 7.9 6.5 12 6.5C16.1 6.5 19.5 8.6 21.5 12C19.5 15.4 16.1 17.5 12 17.5C7.9 17.5 4.5 15.4 2.5 12Z" stroke="currentColor" stroke-width="1.8"></path>
+                      <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"></circle>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <div class="utility-row">
+              <a href="admin-reset.html">Forgot Password?</a>
+            </div>
+
+            <button class="primary-btn" type="submit">
+              <span class="btn-inline">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M10 7L15 12L10 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M15 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M20 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                Login
+              </span>
+            </button>
+          </form>
+
+          <div class="divider">or</div>
+
+          <button class="ghost-btn" type="button" onclick="window.location.href='service_provider_process.html'">
+            <span class="btn-inline">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M6 5H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M7 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M17 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="2"></rect>
+                <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              Login with OTP
+            </span>
+          </button>
+
+          <p class="register-row">Don't have an account? <a href="provider_registration.html"><strong>Register Now</strong></a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const togglePasswordButton = document.getElementById("togglePassword");
+    const passwordField = document.getElementById("providerPassword");
+
+    togglePasswordButton.addEventListener("click", () => {
+      const isPassword = passwordField.type === "password";
+      passwordField.type = isPassword ? "text" : "password";
+      togglePasswordButton.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Service Hub</title>
+  <script>
+    window.SERVICE_HUB_API_BASE = "http://localhost:5000";
+  </script>
+  <style>
+    :root {
+      --bg: #07111d;
+      --bg-2: #0c1b2f;
+      --card: rgba(255, 255, 255, 0.96);
+      --text: #14213b;
+      --muted: #66758f;
+      --blue: #1f66e5;
+      --blue-deep: #1250bf;
+      --blue-soft: #dfeaff;
+      --glass: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.16);
+      --shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(35, 85, 170, 0.22), transparent 24%),
+        radial-gradient(circle at 84% 18%, rgba(53, 127, 255, 0.22), transparent 20%),
+        linear-gradient(180deg, #08111d 0%, #0b1726 46%, #101e31 100%);
+    }
+
+    a {
+      color: #8db8ff;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      isolation: isolate;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 12, 24, 0.32) 0%, rgba(5, 12, 24, 0.12) 32%, rgba(5, 12, 24, 0.48) 100%),
+        radial-gradient(circle at 50% 55%, rgba(79, 156, 255, 0.08), transparent 34%);
+      z-index: 1;
+    }
+
+    .ceiling-lights {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 22%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ceiling-lights span {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 245, 220, 0.9);
+      box-shadow:
+        0 0 26px 10px rgba(255, 232, 185, 0.14),
+        0 0 80px 30px rgba(255, 216, 139, 0.07);
+      animation: lampPulse 4.2s ease-in-out infinite;
+    }
+
+    .ceiling-lights span:nth-child(1) { left: 9%; top: 16%; }
+    .ceiling-lights span:nth-child(2) { left: 22%; top: 10%; animation-delay: 0.8s; }
+    .ceiling-lights span:nth-child(3) { left: 44%; top: 8%; animation-delay: 1.4s; }
+    .ceiling-lights span:nth-child(4) { left: 72%; top: 12%; animation-delay: 0.4s; }
+    .ceiling-lights span:nth-child(5) { left: 88%; top: 18%; animation-delay: 1.8s; }
+
+    .office-wall {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 100%);
+      background-size: 120px 120px, 120px 120px;
+      opacity: 0.22;
+      z-index: 0;
+    }
+
+    .glass-wall {
+      position: absolute;
+      right: 4%;
+      top: 11%;
+      width: min(48vw, 720px);
+      height: 48vh;
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(13, 33, 61, 0.7), rgba(5, 12, 24, 0.42)),
+        linear-gradient(140deg, rgba(24, 78, 155, 0.18), rgba(15, 30, 55, 0.5));
+      border: 1px solid rgba(140, 183, 255, 0.14);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 18px 60px rgba(1, 6, 16, 0.4);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .glass-wall::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(72, 160, 255, 0.2), transparent 28%),
+        radial-gradient(circle at 74% 54%, rgba(85, 180, 255, 0.2), transparent 28%),
+        linear-gradient(90deg, rgba(120, 190, 255, 0.08), transparent 50%, rgba(120, 190, 255, 0.08));
+      mix-blend-mode: screen;
+    }
+
+    .world-map {
+      position: absolute;
+      inset: 18px 18px auto;
+      height: calc(100% - 36px);
+      width: calc(100% - 36px);
+      opacity: 0.95;
+      filter: drop-shadow(0 0 14px rgba(73, 157, 255, 0.22));
+      animation: mapGlow 8s ease-in-out infinite;
+    }
+
+    .map-label {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffb9b9;
+      border: 1px solid rgba(255, 160, 160, 0.2);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .desk {
+      position: absolute;
+      right: 7%;
+      bottom: 11%;
+      width: min(34vw, 480px);
+      height: 18%;
+      background: linear-gradient(180deg, #2a1e15, #120d09);
+      border-radius: 18px 18px 12px 12px;
+      box-shadow: 0 26px 45px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    .desk::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -14px;
+      height: 16px;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(90deg, rgba(255, 200, 120, 0.5), rgba(255, 255, 255, 0.05), rgba(255, 200, 120, 0.18));
+      filter: blur(1px);
+      opacity: 0.65;
+    }
+
+    .laptop {
+      position: absolute;
+      left: 16%;
+      top: 24%;
+      width: 28%;
+      height: 50%;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #3c465d 0%, #101a2a 100%);
+      transform: perspective(800px) rotateX(54deg) rotateZ(-10deg);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .laptop::before {
+      content: "";
+      position: absolute;
+      inset: 10% 12%;
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(64, 156, 255, 0.9), rgba(64, 156, 255, 0.06) 62%),
+        linear-gradient(180deg, rgba(19, 46, 88, 0.95), rgba(4, 12, 24, 0.88));
+      box-shadow: inset 0 0 0 1px rgba(119, 173, 255, 0.12);
+    }
+
+    .plant {
+      position: absolute;
+      width: 78px;
+      height: 112px;
+      z-index: 2;
+    }
+
+    .plant.left {
+      left: 5%;
+      bottom: 12%;
+    }
+
+    .plant.right {
+      right: 2.5%;
+      bottom: 8%;
+      transform: scale(0.85);
+    }
+
+    .plant-pot {
+      position: absolute;
+      left: 14px;
+      bottom: 0;
+      width: 48px;
+      height: 38px;
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(180deg, #c89368, #7c4f29);
+      box-shadow: 0 12px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .plant-pot::before {
+      content: "";
+      position: absolute;
+      inset: -6px 4px auto;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f5c6a4, #d08b59);
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: 28px;
+      width: 22px;
+      height: 50px;
+      border-radius: 20px 20px 4px 20px;
+      background: linear-gradient(180deg, #2fb36d, #12683b);
+      transform-origin: bottom center;
+      box-shadow: inset -6px -10px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .leaf.l1 { left: 2px; transform: rotate(-28deg); height: 52px; }
+    .leaf.l2 { left: 20px; transform: rotate(-8deg); height: 60px; }
+    .leaf.l3 { left: 36px; transform: rotate(18deg); height: 55px; }
+
+    .shelf {
+      position: absolute;
+      left: 4%;
+      top: 18%;
+      width: 18%;
+      height: 52%;
+      z-index: 2;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(9, 19, 35, 0.74), rgba(7, 12, 22, 0.42));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    }
+
+    .shelf-row {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 214, 162, 0.12), rgba(255, 255, 255, 0.04), rgba(255, 214, 162, 0.12));
+    }
+
+    .shelf-row.r1 { top: 18%; }
+    .shelf-row.r2 { top: 42%; }
+    .shelf-row.r3 { top: 66%; }
+
+    .book {
+      position: absolute;
+      bottom: 16px;
+      width: 12px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #2f4b84, #13213b);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .book.b1 { left: 16px; height: 74px; }
+    .book.b2 { left: 32px; height: 62px; background: linear-gradient(180deg, #d28f3c, #7b4210); }
+    .book.b3 { left: 48px; height: 86px; background: linear-gradient(180deg, #234f93, #10233f); }
+    .book.b4 { left: 64px; height: 58px; background: linear-gradient(180deg, #8ec8ff, #2f6ab8); }
+
+    .card-wrapper {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: radial-gradient(circle at center, rgba(11, 18, 30, 0.04), transparent 56%);
+      backdrop-filter: blur(9px);
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+      padding: 28px 28px 24px;
+      border-radius: 30px;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      animation: cardEnter 0.9s ease both, cardFloat 6s ease-in-out infinite 0.9s;
+    }
+
+    .login-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #1f66e5, #1250bf);
+      color: #fff;
+      box-shadow: 0 14px 24px rgba(31, 102, 229, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      color: #16253f;
+    }
+
+    .brand-copy p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      margin: 16px 0 18px;
+      background: linear-gradient(90deg, transparent, rgba(31, 102, 229, 0.18), transparent);
+    }
+
+    .title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: #16253f;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 1px solid #d7e3f3;
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .input-shell:focus-within {
+      border-color: rgba(31, 102, 229, 0.8);
+      box-shadow: 0 0 0 4px rgba(31, 102, 229, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .input-shell svg,
+    .password-toggle svg {
+      width: 18px;
+      height: 18px;
+      color: #7e8eaa;
+      flex: 0 0 auto;
+    }
+
+    .input-shell input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font: inherit;
+      color: var(--text);
+    }
+
+    .password-toggle {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #334867;
+      font-weight: 600;
+    }
+
+    .remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue);
+    }
+
+    .google-btn,
+    .login-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      min-height: 54px;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      margin-top: 6px;
+      color: #fff;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+      box-shadow: 0 14px 24px rgba(31, 102, 229, 0.18);
+    }
+
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2px;
+      background: #fff;
+      color: #20334f;
+      border: 1px solid #d7e3f3;
+    }
+
+    .google-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 900;
+      background:
+        conic-gradient(from 0deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75% 100%);
+      color: #fff;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .otp-box {
+      margin-top: 10px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #dce7f4;
+      background: #f8fbff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      color: rgba(233, 242, 255, 0.72);
+      font-size: 0.9rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .walker {
+      position: absolute;
+      left: -22vw;
+      bottom: 8%;
+      width: 220px;
+      height: 420px;
+      z-index: 3;
+      pointer-events: none;
+      animation: walkAcross 22s linear infinite;
+      filter: drop-shadow(0 22px 16px rgba(0, 0, 0, 0.22));
+    }
+
+    .walker-shadow {
+      position: absolute;
+      left: 18px;
+      bottom: 54px;
+      width: 160px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.12) 55%, transparent 70%);
+      filter: blur(10px);
+      animation: shadowPulse 2.6s ease-in-out infinite;
+    }
+
+    .walker .head,
+    .walker .torso,
+    .walker .arm,
+    .walker .leg,
+    .walker .shoe,
+    .walker .hand {
+      position: absolute;
+    }
+
+    .walker .head {
+      left: 78px;
+      top: 58px;
+      width: 72px;
+      height: 78px;
+      border-radius: 46% 46% 44% 44%;
+      background: #f0b48c;
+      transform-origin: center bottom;
+      animation: headBob 4s ease-in-out infinite;
+      box-shadow: inset 0 -8px 0 rgba(210, 123, 71, 0.12);
+    }
+
+    .walker .hair {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 44px;
+      border-radius: 46% 46% 36% 36%;
+      background: linear-gradient(180deg, #172233, #1d1010);
+    }
+
+    .walker .hair::before {
+      content: "";
+      position: absolute;
+      inset: 4px 10px auto auto;
+      width: 24px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transform: rotate(18deg);
+    }
+
+    .walker .eye {
+      position: absolute;
+      top: 34px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #13223e;
+      animation: blink 5.5s infinite;
+    }
+
+    .walker .eye.left { left: 20px; }
+    .walker .eye.right { left: 40px; }
+
+    .walker .eye::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 1px;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .walker .mouth {
+      position: absolute;
+      left: 25px;
+      top: 52px;
+      width: 18px;
+      height: 8px;
+      border-bottom: 3px solid #8d4f34;
+      border-radius: 0 0 18px 18px;
+      opacity: 0.72;
+    }
+
+    .walker .torso {
+      left: 48px;
+      top: 128px;
+      width: 118px;
+      height: 116px;
+      border-radius: 26px 26px 18px 18px;
+      background: linear-gradient(180deg, #15263f 0%, #0e1b31 100%);
+      transform-origin: center top;
+      animation: torsoShift 2.4s ease-in-out infinite;
+    }
+
+    .walker .shirt {
+      position: absolute;
+      left: 18px;
+      top: 14px;
+      width: 82px;
+      height: 96px;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #f5f8ff, #dce8fb);
+      clip-path: polygon(22% 0, 78% 0, 100% 22%, 86% 100%, 14% 100%, 0 22%);
+    }
+
+    .walker .tie {
+      position: absolute;
+      left: 53px;
+      top: 16px;
+      width: 12px;
+      height: 78px;
+      background: linear-gradient(180deg, #2f6de0, #1749ac);
+      clip-path: polygon(50% 0, 100% 20%, 68% 100%, 32% 100%, 0 20%);
+    }
+
+    .walker .arm {
+      top: 142px;
+      width: 20px;
+      height: 94px;
+      background: #15263f;
+      border-radius: 18px;
+      transform-origin: top center;
+    }
+
+    .walker .arm.left {
+      left: 38px;
+      transform: rotate(18deg);
+      animation: armSwingLeft 2.4s ease-in-out infinite;
+    }
+
+    .walker .arm.right {
+      left: 150px;
+      transform: rotate(-18deg);
+      animation: armPoint 3.8s ease-in-out infinite;
+    }
+
+    .walker .arm::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: -2px;
+      width: 24px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f0b48c, #e59a6f);
+      transform-origin: top center;
+    }
+
+    .walker .arm.left::before { animation: forearmSwing 2.4s ease-in-out infinite; }
+    .walker .arm.right::before { animation: forearmPoint 3.8s ease-in-out infinite; }
+
+    .walker .hand {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f0b48c;
+      bottom: -10px;
+      left: 0;
+      box-shadow: inset -1px -2px 0 rgba(194, 110, 64, 0.18);
+    }
+
+    .walker .hand::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 4px;
+      width: 11px;
+      height: 4px;
+      border-radius: 999px;
+      background: #f0b48c;
+      transform: rotate(10deg);
+    }
+
+    .walker .briefcase {
+      position: absolute;
+      left: 10px;
+      top: 254px;
+      width: 36px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #232b39, #10141d);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .walker .briefcase::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: -8px;
+      width: 20px;
+      height: 10px;
+      border-radius: 8px 8px 0 0;
+      border: 3px solid #232b39;
+      border-bottom: 0;
+    }
+
+    .walker .leg {
+      top: 228px;
+      width: 24px;
+      height: 112px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #1b2740, #0d1624);
+      transform-origin: top center;
+    }
+
+    .walker .leg.left {
+      left: 70px;
+      animation: legSwingLeft 2.4s ease-in-out infinite;
+    }
+
+    .walker .leg.right {
+      left: 114px;
+      animation: legSwingRight 2.4s ease-in-out infinite;
+    }
+
+    .walker .leg::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -4px;
+      width: 30px;
+      height: 12px;
+      border-radius: 10px 20px 12px 12px;
+      background: #2a1e15;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .walker .leg.right::after { left: -2px; }
+
+    .hero-copy {
+      position: absolute;
+      left: 5%;
+      bottom: 8%;
+      z-index: 2;
+      max-width: 30vw;
+      color: rgba(232, 243, 255, 0.86);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .hero-copy strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+
+    .login-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, rgba(6, 12, 20, 0.06), transparent 58%);
+      backdrop-filter: blur(10px);
+    }
+
+    .login-card {
+      width: 350px;
+      max-width: 90%;
+      padding: 28px 26px 24px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      animation: cardEnter 0.95s ease both, cardFloat 6s ease-in-out infinite 0.95s;
+      position: relative;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, rgba(31, 102, 229, 0.18), rgba(255, 255, 255, 0.18), rgba(31, 102, 229, 0.12));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .login-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .service-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #1f66e5, #1250bf);
+      color: #fff;
+      box-shadow: 0 14px 24px rgba(31, 102, 229, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .service-copy h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.06;
+      color: #16253f;
+    }
+
+    .service-copy p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .form-title {
+      margin: 0;
+      font-size: 1.55rem;
+      color: #16253f;
+    }
+
+    .form-subtitle {
+      margin: 6px 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 1px solid #d7e3f3;
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .input-shell:focus-within {
+      border-color: rgba(31, 102, 229, 0.8);
+      box-shadow: 0 0 0 4px rgba(31, 102, 229, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .input-shell svg,
+    .password-toggle svg {
+      width: 18px;
+      height: 18px;
+      color: #7e8eaa;
+      flex: 0 0 auto;
+    }
+
+    .input-shell input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font: inherit;
+      color: var(--text);
+    }
+
+    .password-toggle {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #334867;
+      font-weight: 600;
+    }
+
+    .remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue);
+    }
+
+    .login-btn,
+    .google-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      min-height: 54px;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      margin-top: 8px;
+      color: #fff;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+      box-shadow: 0 14px 24px rgba(31, 102, 229, 0.18);
+    }
+
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      background: #fff;
+      color: #20334f;
+      border: 1px solid #d7e3f3;
+    }
+
+    .google-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75% 100%);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .otp-box {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #dce7f4;
+      background: #f8fbff;
+    }
+
+    .message {
+      min-height: 22px;
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-footer a {
+      font-weight: 800;
+    }
+
+    .scene-glow {
+      position: absolute;
+      inset: auto 0 0;
+      height: 24%;
+      background: linear-gradient(180deg, transparent, rgba(9, 16, 28, 0.18), rgba(8, 16, 26, 0.5));
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes walkAcross {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 240px)); }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(0.92); opacity: 0.72; }
+    }
+
+    @keyframes headBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-2px) rotate(-1deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-1px) rotate(1deg); }
+    }
+
+    @keyframes torsoShift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    @keyframes armSwingLeft {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    @keyframes armPoint {
+      0%, 100% { transform: rotate(-18deg); }
+      40% { transform: rotate(-28deg); }
+      70% { transform: rotate(-14deg); }
+    }
+
+    @keyframes forearmSwing {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    @keyframes forearmPoint {
+      0%, 100% { transform: rotate(-10deg); }
+      40% { transform: rotate(14deg); }
+      70% { transform: rotate(-6deg); }
+    }
+
+    @keyframes legSwingLeft {
+      0%, 100% { transform: rotate(10deg) translateY(0); }
+      50% { transform: rotate(-18deg) translateY(2px); }
+    }
+
+    @keyframes legSwingRight {
+      0%, 100% { transform: rotate(-14deg) translateY(2px); }
+      50% { transform: rotate(16deg) translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 3%, 100% { transform: scaleY(1); }
+      1.5% { transform: scaleY(0.12); }
+    }
+
+    @keyframes lampPulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes mapGlow {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(73, 157, 255, 0.22)); }
+      50% { filter: drop-shadow(0 0 24px rgba(73, 157, 255, 0.4)); }
+    }
+
+    @media (max-width: 940px) {
+      body { overflow: hidden; }
+      .glass-wall { width: 82vw; right: -8%; top: 8%; height: 34vh; }
+      .desk { width: 64vw; }
+      .shelf { width: 24%; }
+      .hero-copy { max-width: 42vw; }
+      .walker { bottom: 2%; transform: scale(0.88); }
+    }
+
+    @media (max-width: 720px) {
+      .scene { filter: saturate(0.95); }
+      .glass-wall, .desk, .shelf, .plant, .hero-copy { display: none; }
+      .login-shell { padding: 16px; }
+      .login-card {
+        width: 90%;
+        max-width: 380px;
+        border-radius: 24px;
+        padding: 22px 18px;
+      }
+      .walker { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="scene" aria-hidden="true">
+      <div class="office-wall"></div>
+      <div class="ceiling-lights">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="glass-wall">
+        <div class="map-label">Live Network</div>
+        <svg class="world-map" viewBox="0 0 980 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <g fill="none" stroke="rgba(114, 185, 255, 0.22)" stroke-width="1.4">
+            <path d="M90 120H330M350 120H620M640 120H900"/>
+            <path d="M120 200H250M280 200H520M560 200H860"/>
+            <path d="M70 300H240M270 300H550M580 300H920"/>
+          </g>
+          <g fill="#4eb4ff" filter="url(#glow)">
+            <circle cx="150" cy="112" r="5"/><circle cx="220" cy="128" r="4"/><circle cx="300" cy="98" r="4"/>
+            <circle cx="375" cy="140" r="5"/><circle cx="460" cy="104" r="4"/><circle cx="540" cy="150" r="5"/>
+            <circle cx="615" cy="118" r="4"/><circle cx="720" cy="132" r="5"/><circle cx="825" cy="100" r="4"/>
+            <circle cx="190" cy="220" r="5"/><circle cx="290" cy="194" r="4"/><circle cx="380" cy="228" r="5"/>
+            <circle cx="500" cy="202" r="4"/><circle cx="610" cy="214" r="5"/><circle cx="770" cy="196" r="4"/>
+            <circle cx="860" cy="224" r="5"/><circle cx="150" cy="322" r="4"/><circle cx="240" cy="294" r="5"/>
+            <circle cx="370" cy="314" r="4"/><circle cx="470" cy="282" r="5"/><circle cx="590" cy="320" r="4"/>
+            <circle cx="720" cy="296" r="5"/><circle cx="850" cy="314" r="4"/>
+          </g>
+          <g opacity="0.86" fill="rgba(111, 194, 255, 0.34)">
+            <ellipse cx="255" cy="142" rx="95" ry="52"/>
+            <ellipse cx="755" cy="140" rx="118" ry="64"/>
+            <ellipse cx="470" cy="246" rx="110" ry="58"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="desk">
+        <div class="laptop"></div>
+      </div>
+
+      <div class="plant left">
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+        <div class="leaf l3"></div>
+        <div class="plant-pot"></div>
+      </div>
+      <div class="plant right">
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+        <div class="leaf l3"></div>
+        <div class="plant-pot"></div>
+      </div>
+
+      <div class="shelf">
+        <div class="shelf-row r1"></div>
+        <div class="shelf-row r2"></div>
+        <div class="shelf-row r3"></div>
+        <div class="book b1"></div>
+        <div class="book b2"></div>
+        <div class="book b3"></div>
+        <div class="book b4"></div>
+      </div>
+
+      <div class="hero-copy">
+        <strong>Modern operations hub</strong>
+        Secure admin access for Service Hub keeps the workflow calm, connected, and professional.
+      </div>
+
+      <div class="walker">
+        <div class="walker-shadow"></div>
+        <div class="head">
+          <div class="hair"></div>
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="arm left"><div class="hand"></div></div>
+        <div class="arm right"><div class="hand"></div></div>
+        <div class="torso">
+          <div class="shirt"></div>
+          <div class="tie"></div>
+        </div>
+        <div class="briefcase"></div>
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+      </div>
+
+      <div class="scene-glow"></div>
+    </section>
+
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="login-head">
+          <div class="service-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L20 6V12.2C20 17.1 16.6 21.4 12 22C7.4 21.4 4 17.1 4 12.2V6L12 2Z" fill="white" opacity="0.18"/>
+              <path d="M12 6.2C10.1 6.2 8.6 7.7 8.6 9.6C8.6 11.5 10.1 13 12 13C13.9 13 15.4 11.5 15.4 9.6C15.4 7.7 13.9 6.2 12 6.2ZM6.5 17.5C7.8 15 9.7 13.8 12 13.8C14.3 13.8 16.2 15 17.5 17.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M15.8 8.6L17.2 10L20.4 6.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="service-copy">
+            <h1>Service Hub</h1>
+            <p>Admin access portal</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 id="loginTitle" class="form-title">Admin Login</h2>
+        <p class="form-subtitle">Welcome back. Sign in to manage bookings, providers, and commission settings.</p>
+
+        <form id="adminLoginForm" class="form">
+          <label class="field">Email address
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4.5 19c1.3-3 4.2-4.7 7.5-4.7s6.2 1.7 7.5 4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input type="text" name="username" autocomplete="username" placeholder="admin@servicehub.com" required />
+            </div>
+          </label>
+
+          <label class="field">Password
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 11V8.4C8 6.5 9.6 5 11.5 5C13.4 5 15 6.5 15 8.4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input id="passwordInput" type="password" name="password" autocomplete="current-password" placeholder="Enter password" required />
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.5 12C4.5 8.6 7.9 6.5 12 6.5C16.1 6.5 19.5 8.6 21.5 12C19.5 15.4 16.1 17.5 12 17.5C7.9 17.5 4.5 15.4 2.5 12Z" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <div class="row">
+            <label class="remember">
+              <input type="checkbox" name="rememberSession" />
+              <span>Remember me</span>
+            </label>
+            <a href="admin-reset.html">Forgot password?</a>
+          </div>
+
+          <button class="login-btn" type="submit" id="loginBtn">Login to Dashboard</button>
+
+          <button class="google-btn" type="button" id="googleBtn">
+            <span class="google-icon">G</span>
+            <span>Continue with Google</span>
+          </button>
+
+          <p id="loginMessage" class="message"></p>
+        </form>
+
+        <div class="card-footer">
+          Back to <a href="index.html">home</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+  <script>
+    const session = typeof readAdminSession === "function" ? readAdminSession() : null;
+    if (session?.authenticated) {
+      window.location.href = "admin.html";
+    }
+
+    const loginForm = document.getElementById("adminLoginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginMessage = document.getElementById("loginMessage");
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("passwordInput");
+    const rememberInput = loginForm.querySelector("input[name='rememberSession']");
+    const googleBtn = document.getElementById("googleBtn");
+
+    function setMessage(text, color = "#5a6d8a") {
+      loginMessage.textContent = text;
+      loginMessage.style.color = color;
+    }
+
+    togglePassword?.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    });
+
+    googleBtn?.addEventListener("click", () => {
+      setMessage("Google sign-in is not connected yet.", "#1250bf");
+    });
+
+    loginForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const formData = new FormData(loginForm);
+      const username = formData.get("username")?.toString().trim();
+      const password = formData.get("password")?.toString().trim();
+      const rememberSession = formData.get("rememberSession") === "on";
+      if (!username || !password) {
+        setMessage("Email and password are required.", "#c62828");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Logging in...";
+
+      try {
+        const response = await adminLogin({ username, password });
+        if (response?.requiresOtp) {
+          setMessage("OTP is enabled on the server. Please disable OTP or use the backend flow for this account.", "#c62828");
+          return;
+        }
+        if (typeof setAdminSession === "function") {
+          setAdminSession(
+            {
+              authenticated: true,
+              username: response.admin?.username || username,
+              role: response.admin?.role || "staff",
+              loginAt: new Date().toISOString(),
+              token: response.token || ""
+            },
+            rememberSession
+          );
+        }
+        window.location.href = "admin.html";
+      } catch (error) {
+        setMessage(error?.message || "Login failed.", "#c62828");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login to Dashboard";
+      }
+    });
+  </script>
+</body>
+</html>
